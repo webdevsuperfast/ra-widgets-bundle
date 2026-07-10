@@ -1,0 +1,86 @@
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+675 Mass Ave, Cambridge, MA 02139, USA
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+Preamble
+
+The licenses for most software are designed to take away your
+freedom to share and modify it. By contrast, the GNU General
+Public License is intended to guarantee your freedom to share and
+modify free software--to make sure the software is free for all
+its users. This General Public License applies to most of the
+Free Software Foundation's software and to any other program
+if you use it as a library. (Some other Free Software Foundation
+software is covered by the GNU Lesser General Public License
+instead.) You can apply it to your programs, too.
+
+When we speak of free software, we are referring to freedom, not
+price. Our General Public Licenses are designed to make sure
+that you have the freedom to distribute copies of free
+software (and charge for this service if you wish), that you
+receive source code or can get it if you want it, that you can
+change the software or use pieces of it in new free programs;
+and that you know you can do these things.
+
+To protect your rights, we need to make restrictions that
+prohibit anyone from denying you these rights or asking you to
+submit to any form of duress to do so. Specifically, we need
+to make sure that they cannot use legal threats to render you
+invalid to practice your rights.
+
+The precise terms and conditions for copying, distribution and
+modification follow.
+
+TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+1. Anyone who reproduces the copyright notice and this permission
+   notice must also include both this sentence and the following
+disclaimer in each copy. They may not remove or alter the
+disclaimer.
+
+2. Anyone who distributes free software, subject to these
+   terms and conditions, must give the recipients all the
+   rights that you have. They must also give them permission to
+   modify the software, but only under the terms of this license
+   and only if the program is also free and distributed in
+   source code form.
+
+3. Anyone who creates derived works with any portion of the
+   library may, if you permit them, distribute derivative works
+   under the terms of this license. If you refuse to permit
+   derivative works, the only warranty you have is that you will
+   personally comply with the requirements of this license.
+
+4. You may charge a fee for the physical act of transferring a
+   copy, and you may at your discretion offer warranty
+   protection in exchange for a fee.
+
+5. Anyone who distributes a compiled or executable form of
+   such a program in conjunction with a copy of this license
+   must notify the author of the work that the program is
+   being disseminated under the terms of this license along
+   with the instructions for obtaining the source code.
+
+   You may charge a fee for the physical act of transferring a
+   copy, and you may at your discretion offer warranty
+   protection in exchange for a fee.
+
+Copyright (C) 2024 Rotsen Mark Acob
+
+This program is free software; you can redistribute it and/or
+modify it under the terms of the GNU General Public License
+as published by the Free Software Foundation; either version 2
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see
+<https://www.gnu.org/licenses/gpl-2.0.html>.

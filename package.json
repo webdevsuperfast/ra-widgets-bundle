@@ -16,29 +16,17 @@
   "license": "GPL-2.0",
   "devDependencies": {
     "autoprefixer": "^9.8.4",
-    "browser-sync": "^2.26.7",
+    "chokidar": "^4.0.0",
     "css-mqpacker": "^7.0.0",
     "cssnano": "^4.1.10",
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "^7.0.1",
-    "gulp-changed": "^4.0.2",
-    "gulp-concat": "^2.6.1",
-    "gulp-dart-sass": "^1.0.2",
-    "gulp-flatmap": "^1.0.2",
-    "gulp-jshint": "^2.1.0",
-    "gulp-notify": "^3.2.0",
-    "gulp-postcss": "^8.0.0",
-    "gulp-rename": "^2.0.0",
-    "gulp-uglify": "^3.0.2",
-    "gulp-wp-pot": "^2.4.3",
-    "jshint": "^2.11.1",
-    "merge-stream": "^2.0.0"
+    "esbuild": "^0.25.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "wp-pot": "^1.10.0"
   },
-  "main": "gulfile.js",
   "private": true,
   "dependencies": {
-    "bourbon": "^7.0.0",
-    "bourbon-neat": "^4.0.0",
     "owl.carousel": "^2.3.4"
   },
   "bugs": {
@@ -49,6 +37,9 @@
     "lib": "lib"
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "translate": "node scripts/translate.mjs",
     "test": "echo \"Error: no test specified\" && exit 1"
   }
 }

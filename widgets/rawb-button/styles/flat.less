@@ -1,21 +1,27 @@
+/*
+ * RA Button Styles (flat)
+ *
+ * @package RA_Widgets_Bundle
+ * @license GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ */
+
 @background: #323232;
 @background_hover: darken(@background, 15%);
 @border_radius: 3px;
 @border: 1px;
 @padding: 10px;
-@icon_size: 16px;
 @icon_color: #fff;
 @icon_hover: #fff;
-@text_size: 16px;
+@width: auto;
 @text_color: #fff;
 @text_hover: #fff;
-
-@width: auto;
+@text_size: 16px;
 
 .btn {
     background-color: @background;
     border-color: @background;
-    border-radius: @border_radius;
+    border-radius: 0px !important;
     border-width: @border;
     color: @text_color;
     font-size: @text_size;

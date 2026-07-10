@@ -48,7 +48,7 @@ if ( ! empty( $options['class'] ) ) {
 	$attributes['autowidth'] = ( ! empty( $options['autowidth'] ) ) ? 'true' : 'false';
 	$attributes['mergefit'] = ( ! empty( $options['mergefit'] ) ) ? 'true' : 'false';
 	$attributes['center'] = ( ! empty( $options['center'] ) ) ? 'true' : 'false';
-	$attributes['margin'] = isset( $options['margin'] ) ? $options['margin'] : '';
+	$attributes['margin'] = isset( $options['margin'] ) ? (int) $options['margin'] : '';
 	$attributes['id'] = 'image-carousel-' . (int) $widget_id;
 	$attributes['slidesmobile'] = ! empty( $slides_mobile ) ? (int) $slides_mobile : (int) $slides;
 	$attributes['slidestablet'] = ! empty( $slides_tablet ) ? (int) $slides_tablet : (int) $slides;
@@ -58,7 +58,16 @@ if ( ! empty( $options['class'] ) ) {
 	wp_enqueue_script( 'rawb-widgets-js' );
 	wp_localize_script( 'rawb-widgets-js', 'imagecarousel' . (int) $widget_id, $attributes );
 
-	if ( is_array( $images ) && ! is_wp_error( $images ) ) { ?>
+	if ( is_array( $images ) && ! is_wp_error( $images ) ) {
+		$image_link = '';
+		$alt = '';
+		$url = '';
+		?> 
+			<?php
+			$classes = array();
+			$classes[] = 'rawb-image-carousel';
+			$classes[] = 'owl-carousel';
+			$classes[] = 'owl-theme';
 		<div 
 		<?php
 		foreach ( $attr as $name => $value ) {

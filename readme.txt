@@ -70,6 +70,44 @@ The plugin comes with minimal set of styles and is targeted to theme developers 
 
 The door isn't close to adding some styles in the near future but for now I leave it as it is.
 
+== Development ==
+
+This plugin uses modern web development tools. For developers:
+
+### Build Tools
+
+1. `npm install` - Install dependencies
+2. `gulp` - Compile SCSS to CSS and minify JS
+3. `gulp translation` - Generate languages/ra-widgets-bundle.pot for translations
+
+### Build Artifacts
+
+The following files are generated during the build process and should be committed:
+
+- `public/css/widget.css` - Compiled styles from Less files
+- `public/js/widget.min.js` - Minified widget JavaScript
+- `public/js/owl.carousel.min.js` - Minified Owl Carousel JavaScript (MIT License)
+- `languages/ra-widgets-bundle.pot` - Translation template
+
+### Key Directories
+
+- `widgets/` - All widget definitions
+  - Each widget in `widgets/{slug}/` with matching PHP filename (e.g., `rawb-button/rawb-button.php`)
+  - `widgets/rawb-button/` includes three LESS styles: `default.less`, `flat.less`, `wire.less`
+- `lib/misc.php` - Helper functions (like `rawb_thumb_sizes()`)
+- `public/scss/widget.scss` - Main SCSS entry point using Bourbon, Neat, and Owl Carousel
+
+### Source Locations
+
+- **Owl Carousel**: https://github.com/OwlCarousel2/OwlCarousel2 (MIT License, minified in public/js/owl.carousel.min.js)
+- **Bourbon & Neat**: https://github.com/kaf/libsass-bourbon, https://github.com/kaf/libsass-neat (in node_modules)
+
+### Getting Started
+
+1. Install dependencies: `npm install`
+2. Build the plugin: `gulp`
+3. Activate the plugin in WordPress
+
 == Screenshots ==
 
 1. Button and CTA Widget inside SiteOrigin Widgets screen.

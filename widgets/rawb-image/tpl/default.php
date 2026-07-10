@@ -13,9 +13,9 @@ if ( $widget_title ) {
 }
 
 $classes = array();
-$classes[] = $class;
+$classes[] = sanitize_html_class( $class );
 $classes[] = 'img-responsive';
-$classes[] = $alignment;
+$classes[] = sanitize_html_class( $alignment );
 
 $attributes = array();
 

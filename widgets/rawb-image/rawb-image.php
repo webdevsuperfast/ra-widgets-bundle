@@ -44,7 +44,7 @@ class RAWB_Image_Widget extends SiteOrigin_Widget {
 					'options' => rawb_thumb_sizes(),
 				),
 			),
-			plugin_dir_path( __FILE__ ) . 'widgets/'
+			plugin_dir_path( __FILE__ )
 		);
 	}
 

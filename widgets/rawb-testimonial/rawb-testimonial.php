@@ -39,7 +39,7 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 					'library' => 'image',
 				),
 			),
-			plugin_dir_path( __FILE__ ) . 'widgets/'
+			plugin_dir_path( __FILE__ )
 		);
 	}
 

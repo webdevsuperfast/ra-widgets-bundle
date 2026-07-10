@@ -7,7 +7,7 @@
 
 $classes = array();
 $classes[] = 'headline-widget';
-$classes[] = $class;
+$classes[] = sanitize_html_class( $class );
 
 $attributes = array();
 $attributes['class'] = esc_attr( implode( ' ', $classes ) );
@@ -25,8 +25,6 @@ foreach ( $attributes as $name => $value ) {
 	if ( $widget_title ) {
 		echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $widget_title ) ) . wp_kses_post( $args['after_title'] );
 	}
-	?>
-	?>
 	<?php
 	if ( ! empty( $subtitle ) ) {
 		echo '<p class="subtitle">' . wp_kses_post( apply_filters( 'rawb_subtitle', $subtitle ) ) . '</p>';

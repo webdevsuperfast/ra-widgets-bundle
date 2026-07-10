@@ -7,10 +7,10 @@
 
 $classes = array();
 $classes[] = 'btn';
-$classes[] = 'btn-' . $design;
-$classes[] = 'icon-' . $icon_position;
+$classes[] = 'btn-' . sanitize_html_class( $design );
+$classes[] = 'icon-' . sanitize_html_class( $icon_position );
 
-$classes[] = $class ? $class : '';
+$classes[] = $class ? sanitize_html_class( $class ) : '';
 
 $widget_id = $args['widget_id'];
 $widget_id = preg_replace( '/[^0-9]/', '', $widget_id );

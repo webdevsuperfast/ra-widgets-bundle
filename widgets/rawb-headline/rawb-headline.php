@@ -47,7 +47,7 @@ class RAWB_Headline_Widget extends SiteOrigin_Widget {
 					'default' => 'h2',
 				),
 			),
-			plugin_dir_path( __FILE__ ) . 'widgets/'
+			plugin_dir_path( __FILE__ )
 		);
 	}
 

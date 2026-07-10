@@ -23,7 +23,7 @@ $classes[] = 'owl-carousel';
 $classes[] = 'owl-theme';
 
 if ( ! empty( $class ) ) {
-	$classes[] = $class;
+	$classes[] = sanitize_html_class( $class );
 }
 
 $attributes = array(
@@ -34,9 +34,9 @@ $attributes = array(
 
 $post_args = array(
 	'post_type' => 'testimonial',
-	'posts_per_page' => isset( $numpost ) ? $numpost : 5,
-	'order' => isset( $order ) ? $order : 'DESC',
-	'orderby' => isset( $orderby ) ? $orderby : 'date',
+	'posts_per_page' => isset( $numpost ) ? (int) $numpost : 5,
+	'order' => isset( $order ) && in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC',
+	'orderby' => isset( $orderby ) ? (string) $orderby : 'date',
 );
 
 $vars = array(

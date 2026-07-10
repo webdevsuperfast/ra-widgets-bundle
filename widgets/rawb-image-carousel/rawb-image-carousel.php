@@ -51,7 +51,7 @@ class RAWB_Image_Carousel_Widget extends SiteOrigin_Widget {
 					'default' => 3000,
 				),
 			),
-			plugin_dir_path( __FILE__ ) . 'widgets/'
+			plugin_dir_path( __FILE__ )
 		);
 	}
 

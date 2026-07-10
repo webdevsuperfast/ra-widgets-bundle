@@ -31,6 +31,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
+
+/**
+ * Activation hook.
+ */
+function rawb_activate() {
+	if ( ! class_exists( 'SiteOrigin_Widget' ) ) {
+		deactivate_plugins( plugin_basename( __FILE__ ) );
+		wp_die(
+			esc_html__( 'RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active.', 'ra-widgets-bundle' )
+		);
+	}
+}
+register_activation_hook( __FILE__, 'rawb_activate' );
+
 /**
  * Main plugin class.
  */
@@ -39,44 +54,57 @@ class RAWB_Widgets_Bundle {
 	 * RAWB_Widgets_Bundle constructor.
 	 */
 	public function __construct() {
-		// Enqueue Scripts.
 		add_action( 'wp_enqueue_scripts', array( $this, 'rawb_enqueue_scripts' ) );
-
-		// Add widgets folder to SiteOrigin Widgets.
-		add_filter( 'siteorigin_widgets_widget_folders', array( $this, 'rawb_widget_folders' ) );
-
-		// Require misc helpers.
-		require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
 	}
 
 	/**
 	 * Register/enqueue frontend assets.
 	 */
 	public function rawb_enqueue_scripts() {
-		if ( ! is_admin() ) {
-			// Widget CSS.
-			wp_register_style( 'rawb-css', plugin_dir_url( __FILE__ ) . 'public/css/widget.css' );
-			wp_enqueue_style( 'rawb-css' );
-
-			// Owl Carousel JS.
-			wp_register_script( 'rawb-owl-carousel-js', plugin_dir_url( __FILE__ ) . 'public/js/owl.carousel.min.js', array( 'jquery' ), null, true );
-
-			// Widget JS.
-			wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array( 'jquery' ), null, true );
+		if ( is_admin() ) {
+			return;
 		}
+
+		wp_register_style( 'rawb-css', plugin_dir_url( __FILE__ ) . 'public/css/widget.css' );
+		wp_register_style( 'rawb-owl-carousel-css', plugin_dir_url( __FILE__ ) . 'public/css/owl-carousel.css' );
+		wp_enqueue_style( 'rawb-css' );
+		wp_enqueue_style( 'rawb-owl-carousel-css' );
+
+		wp_register_script( 'rawb-owl-carousel-js', plugin_dir_url( __FILE__ ) . 'public/js/owl.carousel.min.js', array( 'jquery' ), null, true );
+		wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array( 'jquery' ), null, true );
 	}
 
-	/**
-	 * Add widget folder to SiteOrigin registered folders.
-	 *
-	 * @param array $folders Existing folders.
-	 * @return array
-	 */
-	public function rawb_widget_folders( $folders ) {
-		$folders[] = plugin_dir_path( __FILE__ ) . 'widgets/';
-
-		return $folders;
-	}
 }
 
-new RAWB_Widgets_Bundle();
+/**
+ * Register widget folder early so SiteOrigin scanner finds widgets.
+ * Hook at file scope (not inside class constructor) to beat SiteOrigin's plugins_loaded scan.
+ */
+add_filter( 'siteorigin_widgets_widget_folders', function ( $folders ) {
+	$folders[] = plugin_dir_path( __FILE__ ) . 'widgets/';
+	return $folders;
+} );
+
+/**
+ * Bootstrap on plugins_loaded to ensure SiteOrigin is available.
+ */
+function rawb_bootstrap() {
+	if ( ! class_exists( 'SiteOrigin_Widget' ) ) {
+		add_action( 'admin_notices', 'rawb_missing_dependency_notice' );
+		return;
+	}
+
+	new RAWB_Widgets_Bundle();
+}
+add_action( 'plugins_loaded', 'rawb_bootstrap' );
+
+/**
+ * Admin notice when SiteOrigin Widgets Bundle missing.
+ */
+function rawb_missing_dependency_notice() {
+	?>
+	<div class="notice notice-warning is-dismissible">
+		<p><?php esc_html_e( 'RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active.', 'ra-widgets-bundle' ); ?></p>
+	</div>
+	<?php
+}
