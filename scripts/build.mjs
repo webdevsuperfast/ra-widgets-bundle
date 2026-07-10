@@ -1,6 +1,6 @@
 import * as esbuild from 'esbuild';
 import { createRequire } from 'node:module';
-import { readFile, writeFile, mkdir, copyFile, stat } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
@@ -13,9 +13,9 @@ const { watch: chokidarWatch } = require('chokidar');
 
 const isWatch = process.argv.includes('--watch');
 
-async function buildOwlCarouselCSS() {
+async function buildSwiperCSS() {
   const publicCssDir = 'public/css';
-  const targetFile = `${publicCssDir}/owl-carousel.css`;
+  const targetFile = `${publicCssDir}/swiper.css`;
 
   if (!existsSync(targetFile)) {
     await mkdir(publicCssDir, { recursive: true });
@@ -28,25 +28,16 @@ async function buildOwlCarouselCSS() {
     }
   }
 
-  console.log('[CSS] Building Owl Carousel...');
-  const sourceFiles = [
-    'node_modules/owl.carousel/dist/assets/owl.carousel.css',
-    'node_modules/owl.carousel/dist/assets/owl.theme.default.css',
-  ];
+  console.log('[CSS] Building Swiper...');
+  const sourceFile = 'node_modules/swiper/swiper-bundle.css';
 
-  let content = '';
-  for (const file of sourceFiles) {
-    if (existsSync(file)) {
-      content += await readFile(file, 'utf8') + '\n';
-    }
-  }
-
-  if (content) {
+  if (existsSync(sourceFile)) {
+    const content = await readFile(sourceFile, 'utf8');
     const result = await postcss([autoprefixer(), cssnano({ preset: 'default' })]).process(content, {
       from: undefined,
     });
     await writeFile(targetFile, result.css);
-    console.log(`[CSS] Owl Carousel compiled to ${targetFile}`);
+    console.log(`[CSS] Swiper compiled to ${targetFile}`);
   }
 }
 
@@ -84,22 +75,21 @@ async function buildJS() {
       platform: 'browser',
     }),
     esbuild.build({
-      entryPoints: ['node_modules/owl.carousel/dist/owl.carousel.js'],
+      entryPoints: ['node_modules/swiper/swiper-bundle.js'],
       bundle: true,
       minify: true,
-      outfile: 'public/js/owl.carousel.min.js',
+      outfile: 'public/js/swiper.min.js',
       target: 'es2015',
       platform: 'browser',
-      external: ['jquery'],
     }),
   ]);
 
-  console.log(`[JS] widget.min.js + owl.carousel.min.js built in ${Date.now() - start}ms`);
+  console.log(`[JS] widget.min.js + swiper.min.js built in ${Date.now() - start}ms`);
 }
 
 async function build() {
   const start = Date.now();
-  await Promise.all([buildOwlCarouselCSS(), buildWidgetCSS(), buildJS()]);
+  await Promise.all([buildSwiperCSS(), buildWidgetCSS(), buildJS()]);
   console.log(`[build] Done in ${Date.now() - start}ms`);
 }
 
@@ -123,24 +113,22 @@ if (isWatch) {
   });
   await jsCtx.watch();
 
-  const owlCtx = await esbuild.context({
-    entryPoints: ['node_modules/owl.carousel/dist/owl.carousel.js'],
+  const swiperCtx = await esbuild.context({
+    entryPoints: ['node_modules/swiper/swiper-bundle.js'],
     bundle: true,
     minify: true,
-    outfile: 'public/js/owl.carousel.min.js',
+    outfile: 'public/js/swiper.min.js',
     target: 'es2015',
     platform: 'browser',
-    external: ['jquery'],
     logLevel: 'warning',
   });
-  await owlCtx.watch();
+  await swiperCtx.watch();
 
   await build();
 
   const cleanup = async () => {
     await jsCtx.dispose();
-    await owlCtx.dispose();
-    await scssWatcher.close();
+    await swiperCtx.dispose();
     process.exit(0);
   };
   process.on('SIGINT', cleanup);

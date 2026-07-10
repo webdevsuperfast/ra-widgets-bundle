@@ -18,10 +18,6 @@ $image-path: '../../images';
 @import '../../node_modules/bourbon/core/bourbon';
 @import '../../node_modules/bourbon-neat/core/neat';
 
-// Owl Carousel
-@import '../../node_modules/owl.carousel/src/scss/owl.carousel.scss';
-@import '../../node_modules/owl.carousel/src/scss/owl.theme.default.scss';
-
 //* Icons & Type Alignment Fix
 // @link http://snook.ca/archives/html_and_css/icons-and-type
 @mixin icon-type {
@@ -38,17 +34,6 @@ $image-path: '../../images';
 	-webkit-transform: translateY(-50%);
 	-ms-transform: translateY(-50%);
 	transform: translateY(-50%);
-}
-
-/* ## Default Styles
------------------------------------------------------------------------------ */
-.owl-carousel {
-	.owl-item {
-		img {
-			width: auto !important;
-			margin: 0 auto;
-		}
-	}
 }
 
 /* ## Button Widget

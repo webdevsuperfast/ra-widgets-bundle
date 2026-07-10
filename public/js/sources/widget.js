@@ -16,51 +16,65 @@
                     var obj = window['imagecarousel' + instance];
 
                     var sid = obj.id,
-                        item = obj.items,
+                        items = parseInt(obj.items),
                         navigation = (obj.navigation == "true"),
                         pagination = (obj.pagination == "true"),
                         autoplay = (obj.autoplay == "true"),
-                        smartspeed = obj.smartspeed,
-                        fluidspeed = obj.fluidspeed,
-                        autowidth = (obj.autowidth == "true"),
+                        speed = parseInt(obj.smartspeed),
                         lazyload = (obj.lazyload == "true"),
-                        mergefit = (obj.mergefit == "true"),
                         center = (obj.center == "true"),
-                        slidesmobile = obj.slidesmobile,
-                        slidestablet = obj.slidestablet,
-                        loop = obj.loop,
-                        margin = obj.margin;
+                        slidesmobile = parseInt(obj.slidesmobile),
+                        slidestablet = parseInt(obj.slidestablet),
+                        loop = (obj.loop == "true"),
+                        margin = parseInt(obj.margin);
 
-                    var owl = $('#' + sid);
-
-                    owl.owlCarousel({
-                        items: item,
-                        margin: parseInt(margin),
-                        nav: navigation,
-                        dots: pagination,
-                        autoplay: autoplay,
-                        smartSpeed: smartspeed,
-                        fluidSpeed: fluidspeed,
+                    var config = {
+                        slidesPerView: items,
+                        spaceBetween: margin,
+                        speed: speed,
                         loop: loop,
-                        lazyLoad: lazyload,
-                        center: center,
-                        mergeFit: mergefit,
-                        autoWidth: autowidth,
-                        responsive: {
+                        centeredSlides: center,
+                        breakpoints: {
                             0: {
-                                items: slidesmobile,
-                                nav: navigation
+                                slidesPerView: slidesmobile,
                             },
                             768: {
-                                items: slidestablet,
-                                nav: navigation
+                                slidesPerView: slidestablet,
                             },
                             1024: {
-                                items: item,
-                                nav: navigation
+                                slidesPerView: items,
                             }
                         }
-                    });
+                    };
+
+                    if (navigation) {
+                        config.navigation = {
+                            nextEl: '#' + sid + ' .swiper-button-next',
+                            prevEl: '#' + sid + ' .swiper-button-prev',
+                        };
+                    }
+
+                    if (pagination) {
+                        config.pagination = {
+                            el: '#' + sid + ' .swiper-pagination',
+                            clickable: true,
+                        };
+                    }
+
+                    if (autoplay) {
+                        config.autoplay = {
+                            delay: speed,
+                            disableOnInteraction: false,
+                        };
+                    }
+
+                    if (lazyload) {
+                        config.lazy = {
+                            loadPrevNext: true,
+                        };
+                    }
+
+                    new Swiper('#' + sid, config);
                 }
             }
 
@@ -75,51 +89,65 @@
                     var obj = window['testimonial' + instance];
 
                     var sid = obj.id,
-                        item = obj.items,
+                        items = parseInt(obj.items),
                         navigation = (obj.navigation == "true"),
                         pagination = (obj.pagination == "true"),
                         autoplay = (obj.autoplay == "true"),
-                        smartspeed = obj.duration,
-                        fluidspeed = obj.speed,
+                        speed = parseInt(obj.duration),
                         lazyload = (obj.lazyload == "true"),
-                        autowidth = (obj.autowidth == "true"),
-                        mergefit = (obj.mergefit == "true"),
                         center = (obj.center == "true"),
-                        slidesmobile = obj.slidesMobile,
-                        slidestablet = obj.slidesTablet,
+                        slidesmobile = parseInt(obj.slidesMobile),
+                        slidestablet = parseInt(obj.slidesTablet),
                         loop = (obj.loop == "true"),
-                        margin = obj.margin;
+                        margin = parseInt(obj.margin);
 
-                    var owl = $('#' + sid);
-
-                    owl.owlCarousel({
-                        items: item,
-                        margin: parseInt(margin),
-                        nav: navigation,
-                        dots: pagination,
-                        autoplay: autoplay,
-                        smartSpeed: smartspeed,
-                        fluidSpeed: fluidspeed,
+                    var config = {
+                        slidesPerView: items,
+                        spaceBetween: margin,
+                        speed: speed,
                         loop: loop,
-                        lazyLoad: lazyload,
-                        center: center,
-                        mergeFit: mergefit,
-                        autoWidth: autowidth,
-                        responsive: {
+                        centeredSlides: center,
+                        breakpoints: {
                             0: {
-                                items: slidesmobile,
-                                nav: navigation
+                                slidesPerView: slidesmobile,
                             },
                             768: {
-                                items: slidestablet,
-                                nav: navigation
+                                slidesPerView: slidestablet,
                             },
                             1024: {
-                                items: item,
-                                nav: navigation
+                                slidesPerView: items,
                             }
                         }
-                    });
+                    };
+
+                    if (navigation) {
+                        config.navigation = {
+                            nextEl: '#' + sid + ' .swiper-button-next',
+                            prevEl: '#' + sid + ' .swiper-button-prev',
+                        };
+                    }
+
+                    if (pagination) {
+                        config.pagination = {
+                            el: '#' + sid + ' .swiper-pagination',
+                            clickable: true,
+                        };
+                    }
+
+                    if (autoplay) {
+                        config.autoplay = {
+                            delay: speed,
+                            disableOnInteraction: false,
+                        };
+                    }
+
+                    if (lazyload) {
+                        config.lazy = {
+                            loadPrevNext: true,
+                        };
+                    }
+
+                    new Swiper('#' + sid, config);
                 }
             }         
         });

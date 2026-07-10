@@ -27,7 +27,7 @@
   },
   "private": true,
   "dependencies": {
-    "owl.carousel": "^2.3.4"
+    "swiper": "^11"
   },
   "bugs": {
     "url": "https://github.com/webdevsuperfast/ra-widgets-bundle/issues"

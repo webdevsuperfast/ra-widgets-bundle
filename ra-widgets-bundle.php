@@ -66,11 +66,11 @@ class RAWB_Widgets_Bundle {
 		}
 
 		wp_register_style( 'rawb-css', plugin_dir_url( __FILE__ ) . 'public/css/widget.css' );
-		wp_register_style( 'rawb-owl-carousel-css', plugin_dir_url( __FILE__ ) . 'public/css/owl-carousel.css' );
+		wp_register_style( 'rawb-swiper-css', plugin_dir_url( __FILE__ ) . 'public/css/swiper.css' );
 		wp_enqueue_style( 'rawb-css' );
-		wp_enqueue_style( 'rawb-owl-carousel-css' );
+		wp_enqueue_style( 'rawb-swiper-css' );
 
-		wp_register_script( 'rawb-owl-carousel-js', plugin_dir_url( __FILE__ ) . 'public/js/owl.carousel.min.js', array( 'jquery' ), null, true );
+		wp_register_script( 'rawb-swiper-js', plugin_dir_url( __FILE__ ) . 'public/js/swiper.min.js', array(), null, true );
 		wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array( 'jquery' ), null, true );
 	}
 

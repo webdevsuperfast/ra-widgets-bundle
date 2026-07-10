@@ -23,10 +23,9 @@ echo '<div class="image-carousel-widget">';
 	$classes = array();
 
 	$classes[] = 'rawb-image-carousel';
-	$classes[] = 'owl-carousel';
-	$classes[] = 'owl-theme';
+	$classes[] = 'swiper';
 if ( ! empty( $options['class'] ) ) {
-	$classes[] = ' ' . $options['class'];
+	$classes[] = sanitize_html_class( $options['class'] );
 }
 
 	$attr = array(
@@ -54,7 +53,7 @@ if ( ! empty( $options['class'] ) ) {
 	$attributes['slidestablet'] = ! empty( $slides_tablet ) ? (int) $slides_tablet : (int) $slides;
 	$attributes['loop'] = ( ! empty( $options['loop'] ) ) ? 'true' : 'false';
 
-	wp_enqueue_script( 'rawb-owl-carousel-js' );
+	wp_enqueue_script( 'rawb-swiper-js' );
 	wp_enqueue_script( 'rawb-widgets-js' );
 	wp_localize_script( 'rawb-widgets-js', 'imagecarousel' . (int) $widget_id, $attributes );
 
@@ -63,49 +62,50 @@ if ( ! empty( $options['class'] ) ) {
 		$alt = '';
 		$url = '';
 		?> 
+			<div 
 			<?php
-			$classes = array();
-			$classes[] = 'rawb-image-carousel';
-			$classes[] = 'owl-carousel';
-			$classes[] = 'owl-theme';
-		<div 
-		<?php
-		foreach ( $attr as $name => $value ) {
-			echo esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $name ) ) . '="' . esc_attr( $value ) . '" ';
-		}
-		?>
-			>
-			<?php
-			foreach ( $images as $image ) {
-				$image_link = isset( $image['link'] ) ? ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $image['link'] ) : esc_url( $image['link'] ) ) : '';
-				$alt = isset( $image['alt'] ) ? esc_attr( $image['alt'] ) : '';
-				$imagesource = wp_get_attachment_image_src( $image['image'], 'full' );
-				$url = isset( $imagesource[0] ) ? $imagesource[0] : '';
-
-				echo '<div>';
-				if ( ! empty( $image_link ) ) {
-					echo '<a href="' . esc_url( $image_link ) . '">';
-				}
-				if ( ! empty( $options['lazyload'] ) ) {
-					echo wp_get_attachment_image(
-						$image['image'],
-						$imageattr['size'],
-						null,
-						array(
-							'class' => 'owl-lazy',
-							'data-src' => wp_get_attachment_image_url( $image['image'], $imageattr['size'] ),
-						)
-					);
-				} else {
-					echo wp_get_attachment_image( $image['image'], $imageattr['size'] );
-				}
-				if ( ! empty( $image_link ) ) {
-					echo '</a>';
-				}
-				echo '</div>';
+			foreach ( $attr as $name => $value ) {
+				echo esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $name ) ) . '="' . esc_attr( $value ) . '" ';
 			}
 			?>
-		</div>
-		<?php
+				>
+				<div class="swiper-wrapper">
+					<?php
+					foreach ( $images as $image ) {
+						$image_link = isset( $image['link'] ) ? ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $image['link'] ) : esc_url( $image['link'] ) ) : '';
+						$alt = isset( $image['alt'] ) ? esc_attr( $image['alt'] ) : '';
+						$imagesource = wp_get_attachment_image_src( $image['image'], 'full' );
+						$url = isset( $imagesource[0] ) ? $imagesource[0] : '';
+
+						echo '<div class="swiper-slide">';
+						if ( ! empty( $image_link ) ) {
+							echo '<a href="' . esc_url( $image_link ) . '">';
+						}
+						if ( ! empty( $options['lazyload'] ) ) {
+							echo wp_get_attachment_image(
+								$image['image'],
+								$imageattr['size'],
+								null,
+								array(
+									'class' => 'swiper-lazy',
+									'data-src' => wp_get_attachment_image_url( $image['image'], $imageattr['size'] ),
+								)
+							);
+							echo '<div class="swiper-lazy-preloader"></div>';
+						} else {
+							echo wp_get_attachment_image( $image['image'], $imageattr['size'] );
+						}
+						if ( ! empty( $image_link ) ) {
+							echo '</a>';
+						}
+						echo '</div>';
+					}
+					?>
+				</div>
+				<div class="swiper-pagination"></div>
+				<div class="swiper-button-prev"></div>
+				<div class="swiper-button-next"></div>
+			</div>
+			<?php
 	}
 	echo '</div>';
