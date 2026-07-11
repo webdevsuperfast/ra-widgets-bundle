@@ -9,9 +9,8 @@ WordPress plugin providing 6 widgets via the SiteOrigin Widgets API. Requires **
 - **Entrypoint:** `ra-widgets-bundle.php` — class `RAWB_Widgets_Bundle`, hooks `siteorigin_widgets_widget_folders` to register `widgets/` dir
 - **Widgets:** `widgets/rawb-{name}/rawb-{name}.php` — each extends `SiteOrigin_Widget`, registered via `siteorigin_widget_register()` at file bottom. Dir name must match PHP filename (SiteOrigin convention: `$folder/$id/$id.php`).
 - **Templates:** `widgets/rawb-*/tpl/*.php`
-- **Styles (LESS):** `widgets/rawb-button/styles/{default,flat,wire}.less` — only button widget uses them
 - **Helpers:** `lib/misc.php` (auto-required) — `rawb_thumb_sizes()`
-- **Public assets:** SCSS → `public/css/widget.css`, JS → `public/js/widget.min.js`
+- **Public assets:** `public/css/widget.css` (Tailwind CSS 4 via PostCSS), `public/js/widget.min.js` (esbuild), `public/js/swiper.min.js` (Swiper)
 
 ## Naming conventions
 
@@ -26,14 +25,16 @@ WordPress plugin providing 6 widgets via the SiteOrigin Widgets API. Requires **
 ## Build
 
 ```sh
-npm install        # or yarn
-gulp               # SCSS → CSS, JS minification, watch
-gulp translation   # generate languages/ra-widgets-bundle.pot
+npm install
+npm run build       # esbuild (JS) + PostCSS/Tailwind (CSS)
+npm run dev         # watch mode
+npm run translate   # generate languages/ra-widgets-bundle.pot
 ```
 
-- **SCSS source:** `public/scss/widget.scss` (Bourbon + Neat + Owl Carousel)
-- **JS source:** `public/js/sources/widget.js` → `public/js/widget.min.js`
-- **Owl Carousel:** `node_modules/owl.carousel/dist/owl.carousel.js` → `public/js/owl.carousel.min.js`
+- **CSS:** `public/css/widget.css` is the source file — PostCSS runs Tailwind CSS 4, autoprefixer, cssnano, mqpacker on it in-place
+- **Swiper CSS:** `node_modules/swiper/swiper-bundle.css` → `public/css/swiper.css`
+- **JS source:** `public/js/sources/widget.js` → `public/js/widget.min.js` (esbuild, es2015 target)
+- **Swiper JS:** `node_modules/swiper/swiper-bundle.js` → `public/js/swiper.min.js`
 
 ## Code quality
 
