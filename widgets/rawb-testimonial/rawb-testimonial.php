@@ -144,7 +144,6 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 	public function initialize() {
 		wp_enqueue_style( 'rawb-css' );
 		wp_enqueue_style( 'rawb-swiper-css' );
-		wp_enqueue_script( 'rawb-swiper-js' );
 		wp_enqueue_script( 'rawb-widgets-js' );
 	}
 

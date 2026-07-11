@@ -1,155 +1,139 @@
-(function($){
-    (function fn() {
-        fn.now = +new Date;
-        $(window).on('load', function() {
-            if (+new Date - fn.now < 500) { 
-                setTimeout(fn, 500);
-            }
-            // Image Carousel
-            if( $('.rawb-image-carousel').length > 0 ) {
-                $('.rawb-image-carousel').each(function(index){
-                    var instance = $(this).data('instance');
-                    slideshowInstance(instance);
-                });
+import Swiper from 'swiper/bundle';
 
-                function slideshowInstance(instance) {
-                    var obj = window['imagecarousel' + instance];
+window.addEventListener('DOMContentLoaded', function () {
+	// Image Carousel
+	var carousels = document.querySelectorAll('.rawb-image-carousel');
+	if (carousels.length > 0) {
+		carousels.forEach(function (el) {
+			var instance = el.dataset.instance;
+			slideshowInstance(instance);
+		});
+	}
 
-                    var sid = obj.id,
-                        items = parseInt(obj.items),
-                        navigation = (obj.navigation == "true"),
-                        pagination = (obj.pagination == "true"),
-                        autoplay = (obj.autoplay == "true"),
-                        speed = parseInt(obj.smartspeed),
-                        lazyload = (obj.lazyload == "true"),
-                        center = (obj.center == "true"),
-                        slidesmobile = parseInt(obj.slidesmobile),
-                        slidestablet = parseInt(obj.slidestablet),
-                        loop = (obj.loop == "true"),
-                        margin = parseInt(obj.margin);
+	// Testimonial
+	var testimonials = document.querySelectorAll('.rawb-testimonial');
+	if (testimonials.length > 0) {
+		testimonials.forEach(function (el) {
+			var instance = el.dataset.instance;
+			testimonialInstance(instance);
+		});
+	}
+});
 
-                    var config = {
-                        slidesPerView: items,
-                        spaceBetween: margin,
-                        speed: speed,
-                        loop: loop,
-                        centeredSlides: center,
-                        breakpoints: {
-                            0: {
-                                slidesPerView: slidesmobile,
-                            },
-                            768: {
-                                slidesPerView: slidestablet,
-                            },
-                            1024: {
-                                slidesPerView: items,
-                            }
-                        }
-                    };
+function slideshowInstance(instance) {
+	var obj = window['imagecarousel' + instance];
 
-                    if (navigation) {
-                        config.navigation = {
-                            nextEl: '#' + sid + ' .swiper-button-next',
-                            prevEl: '#' + sid + ' .swiper-button-prev',
-                        };
-                    }
+	var sid = obj.id,
+		items = parseInt(obj.items),
+		navigation = obj.navigation == 'true',
+		pagination = obj.pagination == 'true',
+		autoplay = obj.autoplay == 'true',
+		speed = parseInt(obj.smartspeed),
+		lazyload = obj.lazyload == 'true',
+		center = obj.center == 'true',
+		slidesmobile = parseInt(obj.slidesmobile),
+		slidestablet = parseInt(obj.slidestablet),
+		loop = obj.loop == 'true',
+		margin = parseInt(obj.margin);
 
-                    if (pagination) {
-                        config.pagination = {
-                            el: '#' + sid + ' .swiper-pagination',
-                            clickable: true,
-                        };
-                    }
+	var config = {
+		slidesPerView: items,
+		spaceBetween: margin,
+		speed: speed,
+		loop: loop,
+		centeredSlides: center,
+		breakpoints: {
+			0: { slidesPerView: slidesmobile },
+			768: { slidesPerView: slidestablet },
+			1024: { slidesPerView: items },
+		},
+	};
 
-                    if (autoplay) {
-                        config.autoplay = {
-                            delay: speed,
-                            disableOnInteraction: false,
-                        };
-                    }
+	if (navigation) {
+		config.navigation = {
+			nextEl: '#' + sid + ' .swiper-button-next',
+			prevEl: '#' + sid + ' .swiper-button-prev',
+		};
+	}
 
-                    if (lazyload) {
-                        config.lazy = {
-                            loadPrevNext: true,
-                        };
-                    }
+	if (pagination) {
+		config.pagination = {
+			el: '#' + sid + ' .swiper-pagination',
+			clickable: true,
+		};
+	}
 
-                    new Swiper('#' + sid, config);
-                }
-            }
+	if (autoplay) {
+		config.autoplay = {
+			delay: speed,
+			disableOnInteraction: false,
+		};
+	}
 
-            // Testimonial
-            if ($('.rawb-testimonial').length > 0) {
-                $('.rawb-testimonial').each(function (index) {
-                    var instance = $(this).data('instance');
-                    testimonialInstance(instance);
-                });
+	if (lazyload) {
+		config.lazy = {
+			loadPrevNext: true,
+		};
+	}
 
-                function testimonialInstance(instance) {
-                    var obj = window['testimonial' + instance];
+	new Swiper('#' + sid, config);
+}
 
-                    var sid = obj.id,
-                        items = parseInt(obj.items),
-                        navigation = (obj.navigation == "true"),
-                        pagination = (obj.pagination == "true"),
-                        autoplay = (obj.autoplay == "true"),
-                        speed = parseInt(obj.duration),
-                        lazyload = (obj.lazyload == "true"),
-                        center = (obj.center == "true"),
-                        slidesmobile = parseInt(obj.slidesMobile),
-                        slidestablet = parseInt(obj.slidesTablet),
-                        loop = (obj.loop == "true"),
-                        margin = parseInt(obj.margin);
+function testimonialInstance(instance) {
+	var obj = window['testimonial' + instance];
 
-                    var config = {
-                        slidesPerView: items,
-                        spaceBetween: margin,
-                        speed: speed,
-                        loop: loop,
-                        centeredSlides: center,
-                        breakpoints: {
-                            0: {
-                                slidesPerView: slidesmobile,
-                            },
-                            768: {
-                                slidesPerView: slidestablet,
-                            },
-                            1024: {
-                                slidesPerView: items,
-                            }
-                        }
-                    };
+	var sid = obj.id,
+		items = parseInt(obj.items),
+		navigation = obj.navigation == 'true',
+		pagination = obj.pagination == 'true',
+		autoplay = obj.autoplay == 'true',
+		speed = parseInt(obj.duration),
+		lazyload = obj.lazyload == 'true',
+		center = obj.center == 'true',
+		slidesmobile = parseInt(obj.slidesMobile),
+		slidestablet = parseInt(obj.slidesTablet),
+		loop = obj.loop == 'true',
+		margin = parseInt(obj.margin);
 
-                    if (navigation) {
-                        config.navigation = {
-                            nextEl: '#' + sid + ' .swiper-button-next',
-                            prevEl: '#' + sid + ' .swiper-button-prev',
-                        };
-                    }
+	var config = {
+		slidesPerView: items,
+		spaceBetween: margin,
+		speed: speed,
+		loop: loop,
+		centeredSlides: center,
+		breakpoints: {
+			0: { slidesPerView: slidesmobile },
+			768: { slidesPerView: slidestablet },
+			1024: { slidesPerView: items },
+		},
+	};
 
-                    if (pagination) {
-                        config.pagination = {
-                            el: '#' + sid + ' .swiper-pagination',
-                            clickable: true,
-                        };
-                    }
+	if (navigation) {
+		config.navigation = {
+			nextEl: '#' + sid + ' .swiper-button-next',
+			prevEl: '#' + sid + ' .swiper-button-prev',
+		};
+	}
 
-                    if (autoplay) {
-                        config.autoplay = {
-                            delay: speed,
-                            disableOnInteraction: false,
-                        };
-                    }
+	if (pagination) {
+		config.pagination = {
+			el: '#' + sid + ' .swiper-pagination',
+			clickable: true,
+		};
+	}
 
-                    if (lazyload) {
-                        config.lazy = {
-                            loadPrevNext: true,
-                        };
-                    }
+	if (autoplay) {
+		config.autoplay = {
+			delay: speed,
+			disableOnInteraction: false,
+		};
+	}
 
-                    new Swiper('#' + sid, config);
-                }
-            }         
-        });
-    })();
-})(jQuery);
+	if (lazyload) {
+		config.lazy = {
+			loadPrevNext: true,
+		};
+	}
+
+	new Swiper('#' + sid, config);
+}

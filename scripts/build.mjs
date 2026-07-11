@@ -65,26 +65,16 @@ async function buildJS() {
   console.log('[JS] Minifying...');
   const start = Date.now();
 
-  await Promise.all([
-    esbuild.build({
-      entryPoints: ['public/js/sources/widget.js'],
-      bundle: true,
-      minify: true,
-      outfile: 'public/js/widget.min.js',
-      target: 'es2015',
-      platform: 'browser',
-    }),
-    esbuild.build({
-      entryPoints: ['node_modules/swiper/swiper-bundle.js'],
-      bundle: true,
-      minify: true,
-      outfile: 'public/js/swiper.min.js',
-      target: 'es2015',
-      platform: 'browser',
-    }),
-  ]);
+  await esbuild.build({
+    entryPoints: ['public/js/sources/widget.js'],
+    bundle: true,
+    minify: true,
+    outfile: 'public/js/widget.min.js',
+    target: 'es2015',
+    platform: 'browser',
+  });
 
-  console.log(`[JS] widget.min.js + swiper.min.js built in ${Date.now() - start}ms`);
+  console.log(`[JS] widget.min.js built in ${Date.now() - start}ms`);
 }
 
 async function build() {
@@ -113,22 +103,10 @@ if (isWatch) {
   });
   await jsCtx.watch();
 
-  const swiperCtx = await esbuild.context({
-    entryPoints: ['node_modules/swiper/swiper-bundle.js'],
-    bundle: true,
-    minify: true,
-    outfile: 'public/js/swiper.min.js',
-    target: 'es2015',
-    platform: 'browser',
-    logLevel: 'warning',
-  });
-  await swiperCtx.watch();
-
   await build();
 
   const cleanup = async () => {
     await jsCtx.dispose();
-    await swiperCtx.dispose();
     process.exit(0);
   };
   process.on('SIGINT', cleanup);
