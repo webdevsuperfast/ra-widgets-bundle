@@ -1,11 +1,12 @@
-# Copyright (C) 2019 unnamed project
-# This file is distributed under the same license as the unnamed project package.
+# Copyright (C) 2026 RA Widgets Bundle
+# This file is distributed under the same license as the RA Widgets Bundle package.
 msgid ""
 msgstr ""
-"Project-Id-Version: unnamed project\n"
+"Project-Id-Version: RA Widgets Bundle\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-07-11 20:29+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -13,414 +14,382 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ra-widgets-bundle.php:15
-msgid "With great power comes great responsibility."
-msgstr ""
-
-#: lib/misc.php:7
+#: ../lib/misc.php:17
 msgid "Full"
 msgstr ""
 
-#: widgets/button/button.php:13
+#: ../ra-widgets-bundle.php:45, ../ra-widgets-bundle.php:129
+msgid "RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active."
+msgstr ""
+
+#: ../ra-widgets-bundle.php:98
+msgid "Testimonials"
+msgstr ""
+
+#: ../ra-widgets-bundle.php:99
+msgid "Testimonial"
+msgstr ""
+
+#: ../widgets/rawb-button/rawb-button.php:23
 msgid "RA Button"
 msgstr ""
 
-#: widgets/button/button.php:15
+#: ../widgets/rawb-button/rawb-button.php:25
 msgid "A simple button widget"
 msgstr ""
 
-#: widgets/button/button.php:21
+#: ../widgets/rawb-button/rawb-button.php:31
 msgid "Button text"
 msgstr ""
 
-#: widgets/button/button.php:25
+#: ../widgets/rawb-button/rawb-button.php:35
 msgid "Button class"
 msgstr ""
 
-#: widgets/button/button.php:29, widgets/image/image.php:73
+#: ../widgets/rawb-button/rawb-button.php:39
 msgid "URL"
 msgstr ""
 
-#: widgets/button/button.php:33
+#: ../widgets/rawb-button/rawb-button.php:43
 msgid "Target"
 msgstr ""
 
-#: widgets/button/button.php:36
+#: ../widgets/rawb-button/rawb-button.php:46
 msgid "Self"
 msgstr ""
 
-#: widgets/button/button.php:37
+#: ../widgets/rawb-button/rawb-button.php:47
 msgid "Blank"
 msgstr ""
 
-#: widgets/button/button.php:42
+#: ../widgets/rawb-button/rawb-button.php:52
 msgid "Add Attribute"
 msgstr ""
 
-#: widgets/button/button.php:43, widgets/button/button.php:52
+#: ../widgets/rawb-button/rawb-button.php:53, ../widgets/rawb-button/rawb-button.php:62
 msgid "Attribute"
 msgstr ""
 
-#: widgets/button/button.php:57
+#: ../widgets/rawb-button/rawb-button.php:67
 msgid "Value"
 msgstr ""
 
-#: widgets/button/button.php:64
+#: ../widgets/rawb-button/rawb-button.php:74
 msgid "Button Settings"
 msgstr ""
 
-#: widgets/button/button.php:69, widgets/cta/cta.php:47
+#: ../widgets/rawb-button/rawb-button.php:79, ../widgets/rawb-cta/rawb-cta.php:56
 msgid "Design"
 msgstr ""
 
-#: widgets/button/button.php:71
+#: ../widgets/rawb-button/rawb-button.php:81
 msgid "Flat"
 msgstr ""
 
-#: widgets/button/button.php:72
+#: ../widgets/rawb-button/rawb-button.php:82
 msgid "Wire"
 msgstr ""
 
-#: widgets/button/button.php:73
+#: ../widgets/rawb-button/rawb-button.php:83
 msgid "Rounded"
 msgstr ""
 
-#: widgets/button/button.php:74, widgets/image/image.php:40
+#: ../widgets/rawb-button/rawb-button.php:84, ../widgets/rawb-image/rawb-image.php:51
 msgid "None"
 msgstr ""
 
-#: widgets/button/button.php:80
+#: ../widgets/rawb-button/rawb-button.php:90
 msgid "Background color"
 msgstr ""
 
-#: widgets/button/button.php:84
+#: ../widgets/rawb-button/rawb-button.php:94
 msgid "Background hover color"
 msgstr ""
 
-#: widgets/button/button.php:88
+#: ../widgets/rawb-button/rawb-button.php:98
 msgid "Text size"
 msgstr ""
 
-#: widgets/button/button.php:93
+#: ../widgets/rawb-button/rawb-button.php:103
 msgid "Text color"
 msgstr ""
 
-#: widgets/button/button.php:98
+#: ../widgets/rawb-button/rawb-button.php:108
 msgid "Text hover color"
 msgstr ""
 
-#: widgets/button/button.php:103
+#: ../widgets/rawb-button/rawb-button.php:113
 msgid "Border Size"
 msgstr ""
 
-#: widgets/button/button.php:108
+#: ../widgets/rawb-button/rawb-button.php:118
 msgid "Border radius"
 msgstr ""
 
-#: widgets/button/button.php:113
+#: ../widgets/rawb-button/rawb-button.php:123
 msgid "Top &amp; Bottom Padding"
 msgstr ""
 
-#: widgets/button/button.php:118
+#: ../widgets/rawb-button/rawb-button.php:128
 msgid "Width"
 msgstr ""
 
-#: widgets/button/button.php:124
+#: ../widgets/rawb-button/rawb-button.php:134
 msgid "Icon settings"
 msgstr ""
 
-#: widgets/button/button.php:129
+#: ../widgets/rawb-button/rawb-button.php:139
 msgid "Button icon"
 msgstr ""
 
-#: widgets/button/button.php:133
+#: ../widgets/rawb-button/rawb-button.php:143
 msgid "Icon size"
 msgstr ""
 
-#: widgets/button/button.php:138
+#: ../widgets/rawb-button/rawb-button.php:148
 msgid "Color"
 msgstr ""
 
-#: widgets/button/button.php:143
+#: ../widgets/rawb-button/rawb-button.php:153
 msgid "Color hover"
 msgstr ""
 
-#: widgets/button/button.php:148
+#: ../widgets/rawb-button/rawb-button.php:158
 msgid "Icon position"
 msgstr ""
 
-#: widgets/button/button.php:151, widgets/image/image.php:43
+#: ../widgets/rawb-button/rawb-button.php:161, ../widgets/rawb-image/rawb-image.php:52
 msgid "Left"
 msgstr ""
 
-#: widgets/button/button.php:152, widgets/image/image.php:42
+#: ../widgets/rawb-button/rawb-button.php:162, ../widgets/rawb-image/rawb-image.php:54
 msgid "Right"
 msgstr ""
 
-#: widgets/button/button.php:153, widgets/image/image.php:41
+#: ../widgets/rawb-button/rawb-button.php:163, ../widgets/rawb-image/rawb-image.php:53
 msgid "Center"
 msgstr ""
 
-#: widgets/button/button.php:160
+#: ../widgets/rawb-button/rawb-button.php:170
 msgid "Template"
 msgstr ""
 
-#: widgets/button/button.php:163, widgets/cta/cta.php:49, widgets/image-carousel/image-carousel.php:159, widgets/testimonial/testimonial.php:153
+#: ../widgets/rawb-button/rawb-button.php:173, ../widgets/rawb-cta/rawb-cta.php:58
 msgid "Default"
 msgstr ""
 
-#: widgets/cta/cta.php:13
+#: ../widgets/rawb-cta/rawb-cta.php:22
 msgid "RA CTA"
 msgstr ""
 
-#: widgets/cta/cta.php:15
+#: ../widgets/rawb-cta/rawb-cta.php:24
 msgid "A simple CTA widget."
 msgstr ""
 
-#: widgets/cta/cta.php:21, widgets/headline/headline.php:21, widgets/image/image.php:21, widgets/image/image.php:77, widgets/image-carousel/image-carousel.php:22, widgets/testimonial/testimonial.php:22, widgets/testimonial/testimonial.php:52
+#: ../widgets/rawb-cta/rawb-cta.php:30, ../widgets/rawb-headline/rawb-headline.php:30, ../widgets/rawb-testimonial/rawb-testimonial.php:116
 msgid "Title"
 msgstr ""
 
-#: widgets/cta/cta.php:25, widgets/headline/headline.php:25
+#: ../widgets/rawb-cta/rawb-cta.php:34, ../widgets/rawb-headline/rawb-headline.php:34
 msgid "Subtitle"
 msgstr ""
 
-#: widgets/cta/cta.php:29
+#: ../widgets/rawb-cta/rawb-cta.php:38
 msgid "Content"
 msgstr ""
 
-#: widgets/cta/cta.php:34, widgets/image-carousel/image-carousel.php:32
+#: ../widgets/rawb-cta/rawb-cta.php:43, ../widgets/rawb-image/rawb-image.php:30, ../widgets/rawb-image-carousel/rawb-image-carousel.php:35
 msgid "Image"
 msgstr ""
 
-#: widgets/cta/cta.php:38
+#: ../widgets/rawb-cta/rawb-cta.php:47
 msgid "Button"
 msgstr ""
 
-#: widgets/cta/cta.php:43
+#: ../widgets/rawb-cta/rawb-cta.php:52
 msgid "Settings"
 msgstr ""
 
-#: widgets/cta/cta.php:55
+#: ../widgets/rawb-cta/rawb-cta.php:64
 msgid "Display Image"
 msgstr ""
 
-#: widgets/cta/cta.php:60
+#: ../widgets/rawb-cta/rawb-cta.php:69
 msgid "Display Content"
 msgstr ""
 
-#: widgets/cta/cta.php:65
+#: ../widgets/rawb-cta/rawb-cta.php:74
 msgid "Display Button"
 msgstr ""
 
-#: widgets/headline/headline.php:13
+#: ../widgets/rawb-headline/rawb-headline.php:22
 msgid "RA Headline"
 msgstr ""
 
-#: widgets/headline/headline.php:15
-msgid "A simple headline widget."
+#: ../widgets/rawb-headline/rawb-headline.php:24
+msgid "Simple headline widget"
 msgstr ""
 
-#: widgets/headline/headline.php:29, widgets/image/image.php:54, widgets/image-carousel/image-carousel.php:27, widgets/testimonial/testimonial.php:27
+#: ../widgets/rawb-headline/rawb-headline.php:38
+msgid "Tag"
+msgstr ""
+
+#: ../widgets/rawb-headline/rawb-headline.php:51, ../widgets/rawb-image/rawb-image.php:59, ../widgets/rawb-image-carousel/rawb-image-carousel.php:115, ../widgets/rawb-testimonial/rawb-testimonial.php:134
 msgid "Class"
 msgstr ""
 
-#: widgets/headline/headline.php:33
-msgid "Headline Template"
-msgstr ""
-
-#: widgets/image/image.php:13
+#: ../widgets/rawb-image/rawb-image.php:22
 msgid "RA Image"
 msgstr ""
 
-#: widgets/image/image.php:15
-msgid "A simple image widget."
+#: ../widgets/rawb-image/rawb-image.php:24
+msgid "Simple image widget"
 msgstr ""
 
-#: widgets/image/image.php:25, widgets/image-carousel/image-carousel.php:41
-msgid "Choose an image"
+#: ../widgets/rawb-image/rawb-image.php:35, ../widgets/rawb-image-carousel/rawb-image-carousel.php:43
+msgid "Link"
 msgstr ""
 
-#: widgets/image/image.php:26, widgets/image-carousel/image-carousel.php:42
-msgid "Choose image"
+#: ../widgets/rawb-image/rawb-image.php:39, ../widgets/rawb-image-carousel/rawb-image-carousel.php:39
+msgid "Caption"
 msgstr ""
 
-#: widgets/image/image.php:27, widgets/image-carousel/image-carousel.php:43
-msgid "Set image"
+#: ../widgets/rawb-image/rawb-image.php:43
+msgid "Size"
 msgstr ""
 
-#: widgets/image/image.php:32, widgets/image-carousel/image-carousel.php:65, widgets/testimonial/testimonial.php:59
-msgid "Image Size"
-msgstr ""
-
-#: widgets/image/image.php:38
+#: ../widgets/rawb-image/rawb-image.php:48
 msgid "Alignment"
 msgstr ""
 
-#: widgets/image/image.php:49
-msgid "SEO Settings"
-msgstr ""
-
-#: widgets/image/image.php:58, widgets/image-carousel/image-carousel.php:48
+#: ../widgets/rawb-image/rawb-image.php:63
 msgid "Alt text"
 msgstr ""
 
-#: widgets/image/image.php:62
+#: ../widgets/rawb-image/rawb-image.php:67
 msgid "ID"
 msgstr ""
 
-#: widgets/image/image.php:68
-msgid "Image Link"
+#: ../widgets/rawb-image/rawb-image.php:71
+msgid "Paragraph wrapping"
 msgstr ""
 
-#: widgets/image/image.php:81
-msgid "Open in new tab"
+#: ../widgets/rawb-image/rawb-image.php:76
+msgid "Before image content"
 msgstr ""
 
-#: widgets/image/image.php:88
-msgid "Before &amp; After Content"
+#: ../widgets/rawb-image/rawb-image.php:80
+msgid "After image content"
 msgstr ""
 
-#: widgets/image/image.php:93
-msgid "Before Content"
-msgstr ""
-
-#: widgets/image/image.php:97
-msgid "After Content"
-msgstr ""
-
-#: widgets/image/image.php:101
-msgid "Add paragraphs?"
-msgstr ""
-
-#: widgets/image/image.php:108
-msgid "Image Template"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:13
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:22
 msgid "RA Image Carousel"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:15
-msgid "A simple image carousel widget using Owl Carousel"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:24
+msgid "Image carousel widget"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:31
-msgid "Add Images"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:30
+msgid "Images"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:53
-msgid "Image link"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:49, ../widgets/rawb-testimonial/rawb-testimonial.php:58
+msgid "Autoplay"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:60
-msgid "Image Settings"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:54, ../widgets/rawb-testimonial/rawb-testimonial.php:129
+msgid "Autoplay speed"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:73, widgets/testimonial/testimonial.php:67
-msgid "Slideshow Settings"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:59, ../widgets/rawb-testimonial/rawb-testimonial.php:43
+msgid "Slides per view"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:79, widgets/testimonial/testimonial.php:73
-msgid "Slides"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:64, ../widgets/rawb-testimonial/rawb-testimonial.php:48
+msgid "Navigation arrows"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:84, widgets/testimonial/testimonial.php:78
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:69, ../widgets/rawb-testimonial/rawb-testimonial.php:53
+msgid "Pagination dots"
+msgstr ""
+
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:74, ../widgets/rawb-testimonial/rawb-testimonial.php:63
+msgid "Loop"
+msgstr ""
+
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:79, ../widgets/rawb-testimonial/rawb-testimonial.php:68
+msgid "Lazy load images"
+msgstr ""
+
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:84, ../widgets/rawb-testimonial/rawb-testimonial.php:73
+msgid "Center slides"
+msgstr ""
+
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:89, ../widgets/rawb-testimonial/rawb-testimonial.php:78
 msgid "Slide margin"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:89, widgets/testimonial/testimonial.php:83
-msgid "Duration"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:94, ../widgets/rawb-testimonial/rawb-testimonial.php:83
+msgid "Transition speed"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:94, widgets/testimonial/testimonial.php:88
-msgid "Speed"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:99, ../widgets/rawb-testimonial/rawb-testimonial.php:88
+msgid "Slides mobile"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:99, widgets/testimonial/testimonial.php:93
-msgid "Enable autoplay?"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:104, ../widgets/rawb-testimonial/rawb-testimonial.php:93
+msgid "Slides tablet"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:104, widgets/testimonial/testimonial.php:98
-msgid "Display navigation?"
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:109, ../widgets/rawb-testimonial/rawb-testimonial.php:123
+msgid "Image size"
 msgstr ""
 
-#: widgets/image-carousel/image-carousel.php:109, widgets/testimonial/testimonial.php:103
-msgid "Display pagination?"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:114, widgets/testimonial/testimonial.php:108
-msgid "Enable lazyload?"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:119, widgets/testimonial/testimonial.php:113
-msgid "Enable autowidth?"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:124, widgets/testimonial/testimonial.php:118
-msgid "Center item"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:129, widgets/testimonial/testimonial.php:123
-msgid "Fit merged items?"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:134, widgets/testimonial/testimonial.php:128
-msgid "Loop items?"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:140, widgets/testimonial/testimonial.php:134
-msgid "Responsive Settings"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:145, widgets/testimonial/testimonial.php:139
-msgid "Slides for mobile"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:150, widgets/testimonial/testimonial.php:144
-msgid "Slides for tablets"
-msgstr ""
-
-#: widgets/image-carousel/image-carousel.php:157, widgets/testimonial/testimonial.php:151
-msgid "Choose template"
-msgstr ""
-
-#: widgets/testimonial/testimonial.php:13
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:22
 msgid "RA Testimonial"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:15
-msgid "A simple testimonial widget using Owl Carousel"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:24
+msgid "Testimonial widget"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:31
-msgid "Testimonial Settings"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:30
+msgid "Author"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:36
-msgid "Number of testimonial to show"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:34
+msgid "Quote"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:41
-msgid "Sort Order"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:38
+msgid "Avatar"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:43
-msgid "Ascending"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:98
+msgid "Number of testimonials"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:44
-msgid "Descending"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:103
+msgid "Order"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:50
-msgid "Sort by"
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:112
+msgid "Order by"
 msgstr ""
 
-#: widgets/testimonial/testimonial.php:53
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:115
 msgid "Date"
 msgstr ""
 
-#: widgets/testimonial/tpl/default.php:87
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:117
+msgid "Random"
+msgstr ""
+
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:118
+msgid "Modified"
+msgstr ""
+
+#: ../widgets/rawb-testimonial/tpl/default.php:111
 msgid "No testimonials found."
 msgstr ""
