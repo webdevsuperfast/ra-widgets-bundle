@@ -179,6 +179,13 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 	}
 
 	/**
+	 * Initialize widget: enqueue assets.
+	 */
+	public function initialize() {
+		wp_enqueue_style( 'rawb-css' );
+	}
+
+	/**
 	 * Get template variables.
 	 *
 	 * @param array $instance Widget instance.

@@ -31,6 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+define( 'RAWB_VERSION', '1.0.3' );
+
 require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
 
 /**
@@ -65,13 +67,11 @@ class RAWB_Widgets_Bundle {
 			return;
 		}
 
-		wp_register_style( 'rawb-css', plugin_dir_url( __FILE__ ) . 'public/css/widget.css' );
-		wp_register_style( 'rawb-swiper-css', plugin_dir_url( __FILE__ ) . 'public/css/swiper.css' );
-		wp_enqueue_style( 'rawb-css' );
-		wp_enqueue_style( 'rawb-swiper-css' );
+		wp_register_style( 'rawb-css', plugin_dir_url( __FILE__ ) . 'public/css/widget.css', array(), RAWB_VERSION );
+		wp_register_style( 'rawb-swiper-css', plugin_dir_url( __FILE__ ) . 'public/css/swiper.css', array(), RAWB_VERSION );
 
-		wp_register_script( 'rawb-swiper-js', plugin_dir_url( __FILE__ ) . 'public/js/swiper.min.js', array(), null, true );
-		wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array( 'jquery' ), null, true );
+		wp_register_script( 'rawb-swiper-js', plugin_dir_url( __FILE__ ) . 'public/js/swiper.min.js', array(), RAWB_VERSION, true );
+		wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array( 'jquery' ), RAWB_VERSION, true );
 	}
 
 }
@@ -84,6 +84,29 @@ add_filter( 'siteorigin_widgets_widget_folders', function ( $folders ) {
 	$folders[] = plugin_dir_path( __FILE__ ) . 'widgets/';
 	return $folders;
 } );
+
+/**
+ * Register testimonial CPT if not already registered.
+ */
+function rawb_register_testimonial_cpt() {
+	if ( post_type_exists( 'testimonial' ) ) {
+		return;
+	}
+	register_post_type(
+		'testimonial',
+		array(
+			'labels'       => array(
+				'name'          => __( 'Testimonials', 'ra-widgets-bundle' ),
+				'singular_name' => __( 'Testimonial', 'ra-widgets-bundle' ),
+			),
+			'public'       => true,
+			'has_archive'  => false,
+			'supports'     => array( 'title', 'editor', 'thumbnail' ),
+			'show_in_rest' => true,
+		)
+	);
+}
+add_action( 'init', 'rawb_register_testimonial_cpt' );
 
 /**
  * Bootstrap on plugins_loaded to ensure SiteOrigin is available.

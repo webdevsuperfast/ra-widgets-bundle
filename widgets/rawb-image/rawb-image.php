@@ -43,9 +43,52 @@ class RAWB_Image_Widget extends SiteOrigin_Widget {
 					'label' => __( 'Size', 'ra-widgets-bundle' ),
 					'options' => rawb_thumb_sizes(),
 				),
+				'alignment' => array(
+					'type'    => 'select',
+					'label'   => __( 'Alignment', 'ra-widgets-bundle' ),
+					'default' => 'none',
+					'options' => array(
+						'none'   => __( 'None', 'ra-widgets-bundle' ),
+						'left'   => __( 'Left', 'ra-widgets-bundle' ),
+						'center' => __( 'Center', 'ra-widgets-bundle' ),
+						'right'  => __( 'Right', 'ra-widgets-bundle' ),
+					),
+				),
+				'class' => array(
+					'type'  => 'text',
+					'label' => __( 'Class', 'ra-widgets-bundle' ),
+				),
+				'alt' => array(
+					'type'  => 'text',
+					'label' => __( 'Alt text', 'ra-widgets-bundle' ),
+				),
+				'id' => array(
+					'type'  => 'text',
+					'label' => __( 'ID', 'ra-widgets-bundle' ),
+				),
+				'autop' => array(
+					'type'    => 'checkbox',
+					'label'   => __( 'Paragraph wrapping', 'ra-widgets-bundle' ),
+					'default' => false,
+				),
+				'before' => array(
+					'type'  => 'text',
+					'label' => __( 'Before image content', 'ra-widgets-bundle' ),
+				),
+				'after' => array(
+					'type'  => 'text',
+					'label' => __( 'After image content', 'ra-widgets-bundle' ),
+				),
 			),
 			plugin_dir_path( __FILE__ )
 		);
+	}
+
+	/**
+	 * Initialize widget: enqueue assets.
+	 */
+	public function initialize() {
+		wp_enqueue_style( 'rawb-css' );
 	}
 
 	/**
@@ -56,16 +99,21 @@ class RAWB_Image_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function get_template_variables( $instance, $args ) {
-		$variables = array();
-
-		if ( ! empty( $instance['image'] ) ) {
-			$variables['image'] = wp_get_attachment_image( $instance['image'], $instance['size'] );
-		}
-
-		$variables['link'] = $instance['link'];
-		$variables['caption'] = isset( $instance['caption'] ) ? $instance['caption'] : '';
-
-		return $variables;
+		return array(
+			'image'     => ! empty( $instance['image'] ) ? $instance['image'] : '',
+			'size'      => isset( $instance['size'] ) ? $instance['size'] : 'full',
+			'link'      => isset( $instance['link'] ) ? $instance['link'] : array(),
+			'url'       => ! empty( $instance['link']['url'] ) ? $instance['link']['url'] : '',
+			'target'    => ! empty( $instance['link']['target'] ) ? $instance['link']['target'] : '_self',
+			'caption'   => isset( $instance['caption'] ) ? $instance['caption'] : '',
+			'class'     => isset( $instance['class'] ) ? $instance['class'] : '',
+			'alignment' => isset( $instance['alignment'] ) ? $instance['alignment'] : '',
+			'alt'       => isset( $instance['alt'] ) ? $instance['alt'] : '',
+			'id'        => isset( $instance['id'] ) ? $instance['id'] : '',
+			'autop'     => isset( $instance['autop'] ) ? $instance['autop'] : false,
+			'before'    => isset( $instance['before'] ) ? $instance['before'] : '',
+			'after'     => isset( $instance['after'] ) ? $instance['after'] : '',
+		);
 	}
 
 	/**

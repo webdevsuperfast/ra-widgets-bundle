@@ -29,7 +29,7 @@ if ( is_array( $attrs ) && ! is_wp_error( $attrs ) ) {
 		$val = isset( $attr['value'] ) ? $attr['value'] : '';
 
 		if ( $att ) {
-			$attributes[ $att ] = esc_attr( $val );
+			$attributes[ $att ] = $val;
 		}
 	}
 }

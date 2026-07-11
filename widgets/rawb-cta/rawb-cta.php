@@ -91,6 +91,7 @@ class RAWB_CTA_Widget extends SiteOrigin_Widget {
 		if ( ! class_exists( 'RAWB_Image_Widget' ) ) {
 			SiteOrigin_Widgets_Bundle::single()->include_widget( 'rawb-image' );
 		}
+		wp_enqueue_style( 'rawb-css' );
 	}
 
 	/**
@@ -145,14 +146,18 @@ class RAWB_CTA_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function modify_child_widget_form( $child_widget_form, $child_widget ) {
-		if ( get_class( $child_widget ) == 'RAWB_Image_Widget' ) {
-			unset( $child_widget_form['settings']['fields']['alignment'] );
-			unset( $child_widget_form['title'] );
-			unset( $child_widget_form['content'] );
-			unset( $child_widget_form['template'] );
+		if ( get_class( $child_widget ) === 'RAWB_Image_Widget' ) {
+			unset( $child_widget_form['alignment'] );
+			unset( $child_widget_form['class'] );
+			unset( $child_widget_form['alt'] );
+			unset( $child_widget_form['id'] );
+			unset( $child_widget_form['autop'] );
+			unset( $child_widget_form['before'] );
+			unset( $child_widget_form['after'] );
+			unset( $child_widget_form['caption'] );
 		}
 
-		if ( get_class( $child_widget ) == 'RAWB_Button_Widget' ) {
+		if ( get_class( $child_widget ) === 'RAWB_Button_Widget' ) {
 			unset( $child_widget_form['template'] );
 		}
 
@@ -168,14 +173,12 @@ class RAWB_CTA_Widget extends SiteOrigin_Widget {
 	public function modify_instance( $instance ) {
 
 		if ( empty( $instance['title'] ) ) {
-			$instance['title'] = array();
 			$instance['title'] = $instance['headline'];
 
 			unset( $instance['headline'] );
 		}
 
 		if ( empty( $instance['subtitle'] ) ) {
-			$instance['subtitle'] = array();
 			$instance['subtitle'] = $instance['subheadline'];
 
 			unset( $instance['subheadline'] );

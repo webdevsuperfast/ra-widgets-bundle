@@ -5,17 +5,8 @@
  * @package RA_Widgets_Bundle
  */
 
-$widget_title = isset( $title ) ? $title : '';
-unset( $title );
-
-if ( $widget_title ) {
-	echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $widget_title ) ) . wp_kses_post( $args['after_title'] );
-}
-
 $widget_id = isset( $args['widget_id'] ) ? $args['widget_id'] : '';
 $widget_id = preg_replace( '/[^0-9]/', '', $widget_id );
-
-$attributes = array();
 
 $classes = array();
 $classes[] = 'rawb-testimonial';
@@ -26,34 +17,36 @@ if ( ! empty( $class ) ) {
 }
 
 $attributes = array(
-	'class' => esc_attr( implode( ' ', $classes ) ),
-	'id' => 'testimonial-' . (int) $widget_id,
+	'class'         => esc_attr( implode( ' ', $classes ) ),
+	'id'            => 'testimonial-' . (int) $widget_id,
 	'data-instance' => (int) $widget_id,
 );
 
-$post_args = array(
-	'post_type' => 'testimonial',
-	'posts_per_page' => isset( $numpost ) ? (int) $numpost : 5,
-	'order' => isset( $order ) && in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC',
-	'orderby' => isset( $orderby ) ? (string) $orderby : 'date',
-);
+$testimonial_id = 'testimonial-' . (int) $widget_id;
 
 $vars = array(
-	'id' => 'testimonial-' . (int) $widget_id,
-	'items' => isset( $slides ) ? (int) $slides : 1,
-	'margin' => isset( $margin ) ? (int) $margin : 0,
-	'duration' => isset( $duration ) ? (int) $duration : 250,
-	'speed' => isset( $speed ) ? (int) $speed : 250,
-	'autoplay' => ( ! empty( $autoplay ) ) ? 'true' : 'false',
-	'navigation' => ( ! empty( $navigation ) ) ? 'true' : 'false',
-	'pagination' => ( ! empty( $pagination ) ) ? 'true' : 'false',
-	'autowidth' => ( ! empty( $autowidth ) ) ? 'true' : 'false',
-	'lazyload' => ( ! empty( $lazyload ) ) ? 'true' : 'false',
-	'center' => ( ! empty( $center ) ) ? 'true' : 'false',
-	'mergefit' => ( ! empty( $mergefit ) ) ? 'true' : 'false',
-	'loop' => ( ! empty( $loop ) ) ? 'true' : 'false',
-	'slidesMobile' => isset( $slides_mobile ) ? (int) $slides_mobile : 1,
-	'slidesTablet' => isset( $slides_tablet ) ? (int) $slides_tablet : 1,
+	'id'            => $testimonial_id,
+	'items'         => $slides,
+	'margin'        => $margin,
+	'duration'      => $duration,
+	'speed'         => $speed,
+	'autoplay'      => $autoplay ? 'true' : 'false',
+	'navigation'    => $navigation ? 'true' : 'false',
+	'pagination'    => $pagination ? 'true' : 'false',
+	'autowidth'     => false,
+	'lazyload'      => $lazyload ? 'true' : 'false',
+	'center'        => $center ? 'true' : 'false',
+	'mergefit'      => false,
+	'loop'          => $loop ? 'true' : 'false',
+	'slidesMobile'  => $slides_mobile,
+	'slidesTablet'  => $slides_tablet,
+);
+
+$post_args = array(
+	'post_type'      => 'testimonial',
+	'posts_per_page' => $numpost,
+	'order'          => in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC',
+	'orderby'        => $orderby,
 );
 
 $loop_query = new WP_Query( $post_args );
@@ -61,12 +54,10 @@ $loop_query = new WP_Query( $post_args );
 
 <?php if ( $loop_query->have_posts() ) : ?>
 	<?php
-	wp_enqueue_script( 'rawb-swiper-js' );
-	wp_enqueue_script( 'rawb-widgets-js' );
 	wp_localize_script( 'rawb-widgets-js', 'testimonial' . (int) $widget_id, $vars );
 	?>
 
-	<div 
+	<div
 	<?php
 	foreach ( $attributes as $name => $value ) {
 		printf( '%s="%s" ', esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $name ) ), esc_attr( $value ) );
@@ -83,13 +74,13 @@ $loop_query = new WP_Query( $post_args );
 				<div class="testimonial-copy">
 					<?php if ( has_post_thumbnail() ) { ?>
 						<div class="testimonial-image">
-							<?php if ( ! empty( $lazyload ) ) { ?>
+							<?php if ( $lazyload ) { ?>
 								<?php
 								echo get_the_post_thumbnail(
 									get_the_ID(),
 									$size,
 									array(
-										'class' => 'swiper-lazy',
+										'class'    => 'swiper-lazy',
 										'data-src' => get_the_post_thumbnail_url( get_the_ID(), $size ),
 									)
 								);

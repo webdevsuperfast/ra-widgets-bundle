@@ -46,9 +46,20 @@ class RAWB_Headline_Widget extends SiteOrigin_Widget {
 					),
 					'default' => 'h2',
 				),
+				'class' => array(
+					'type'  => 'text',
+					'label' => __( 'Class', 'ra-widgets-bundle' ),
+				),
 			),
 			plugin_dir_path( __FILE__ )
 		);
+	}
+
+	/**
+	 * Initialize widget: enqueue assets.
+	 */
+	public function initialize() {
+		wp_enqueue_style( 'rawb-css' );
 	}
 
 	/**
@@ -60,9 +71,10 @@ class RAWB_Headline_Widget extends SiteOrigin_Widget {
 	 */
 	public function get_template_variables( $instance, $args ) {
 		return array(
-			'title' => isset( $instance['title'] ) ? $instance['title'] : '',
+			'title'    => isset( $instance['title'] ) ? $instance['title'] : '',
 			'subtitle' => isset( $instance['subtitle'] ) ? $instance['subtitle'] : '',
-			'tag' => isset( $instance['tag'] ) ? $instance['tag'] : 'h2',
+			'tag'      => isset( $instance['tag'] ) ? $instance['tag'] : 'h2',
+			'class'    => isset( $instance['class'] ) ? $instance['class'] : '',
 		);
 	}
 
