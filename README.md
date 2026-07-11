@@ -2,6 +2,15 @@
 
 RA Widgets Bundle is a collection of widgets that uses the SiteOrigin Widgets API.
 
+## Build
+
+```sh
+npm install
+npm run build       # esbuild (JS) + PostCSS/Tailwind (CSS)
+npm run dev         # watch mode
+npm run translate   # generate languages/ra-widgets-bundle.pot
+```
+
 ## Installation
 
 1. Upload the plugin files to the `/wp-content/plugins/ra-widgets-bundle` directory, or install the plugin through the WordPress plugins screen directly.

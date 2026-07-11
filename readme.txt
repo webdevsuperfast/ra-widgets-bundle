@@ -3,7 +3,7 @@ Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
 Tags: siteorigin, siteorigin-page-builder, siteorigin-widgets, siteorigin-widgets-api, widgets, bundle
 Requires at least: 4.7
-Tested up to: 4.9.2
+Tested up to: 7.0
 Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -32,15 +32,15 @@ It is a widget that combines the Image Widget and the Button Widget that lets yo
 
 = Button Widget = 
 
-Button Widget have three predefined styles(flat, rounded and wire). The styles are being rendered through their respective LESS stylesheet.
+Button Widget has three predefined styles (flat, rounded, wire) rendered via LESS stylesheets in `widgets/rawb-button/styles/`. Primary CSS uses Tailwind CSS 4 via PostCSS.
 
 = Image Carousel Widget =
 
-The Image Carousel Widget lets you create a slideshow of images using the [Owl Carousel](https://owlcarousel2.github.io/OwlCarousel2/) jQuery plugin.
+The Image Carousel Widget lets you create a slideshow of images using the [Swiper](https://swiperjs.com/) library.
 
 = Testimonial Widget = 
 
-The Testimonial Widget lets you create a slideshow of testimonials using the [Owl Carousel](https://owlcarousel2.github.io/OwlCarousel2/) jQuery plugin. You will need to create a custom post type named 'Testimonial' to be able to use this.
+The Testimonial Widget lets you create a slideshow of testimonials using the [Swiper](https://swiperjs.com/) library. You will need to create a custom post type named 'Testimonial' to be able to use this.
 
 = Headline Widget = 
 
@@ -66,9 +66,9 @@ Yes, You won't be able to use the plugin if you've not installed and activated S
 
 The plugin comes with minimal set of styles and is targeted to theme developers for them to customize and have their own set of styles.
 
-= Do you plan on adding styles in the future? = 
+= Does this plugin include a CSS framework? =
 
-The door isn't close to adding some styles in the near future but for now I leave it as it is.
+The plugin uses Tailwind CSS 4 for its base styles. Theme developers can override or extend styles using the widget template system.
 
 == Development ==
 
@@ -77,35 +77,38 @@ This plugin uses modern web development tools. For developers:
 ### Build Tools
 
 1. `npm install` - Install dependencies
-2. `gulp` - Compile SCSS to CSS and minify JS
-3. `gulp translation` - Generate languages/ra-widgets-bundle.pot for translations
+2. `npm run build` - esbuild (JS) + PostCSS/Tailwind CSS 4 (CSS)
+3. `npm run dev` - Watch mode for development
+4. `npm run translate` - Generate languages/ra-widgets-bundle.pot for translations
 
 ### Build Artifacts
 
 The following files are generated during the build process and should be committed:
 
-- `public/css/widget.css` - Compiled styles from Less files
-- `public/js/widget.min.js` - Minified widget JavaScript
-- `public/js/owl.carousel.min.js` - Minified Owl Carousel JavaScript (MIT License)
+- `public/css/widget.css` - Tailwind CSS 4 styles via PostCSS (processed in-place)
+- `public/css/swiper.css` - Swiper styles from node_modules
+- `public/js/widget.min.js` - Minified widget JavaScript from `public/js/sources/widget.js`
+- `public/js/swiper.min.js` - Minified Swiper JavaScript (MIT License)
 - `languages/ra-widgets-bundle.pot` - Translation template
 
 ### Key Directories
 
 - `widgets/` - All widget definitions
   - Each widget in `widgets/{slug}/` with matching PHP filename (e.g., `rawb-button/rawb-button.php`)
-  - `widgets/rawb-button/` includes three LESS styles: `default.less`, `flat.less`, `wire.less`
+  - `widgets/rawb-button/styles/` includes three LESS styles: `default.less`, `flat.less`, `wire.less`
 - `lib/misc.php` - Helper functions (like `rawb_thumb_sizes()`)
-- `public/scss/widget.scss` - Main SCSS entry point using Bourbon, Neat, and Owl Carousel
+- `public/css/widget.css` - Main CSS source file (Tailwind CSS 4, PostCSS in-place)
+- `public/js/sources/widget.js` - Main JS source file (esbuild)
 
 ### Source Locations
 
-- **Owl Carousel**: https://github.com/OwlCarousel2/OwlCarousel2 (MIT License, minified in public/js/owl.carousel.min.js)
-- **Bourbon & Neat**: https://github.com/kaf/libsass-bourbon, https://github.com/kaf/libsass-neat (in node_modules)
+- **Swiper**: https://swiperjs.com/ (MIT License, minified in `public/js/swiper.min.js`)
+- **Tailwind CSS**: https://tailwindcss.com/ (processed via PostCSS in `public/css/widget.css`)
 
 ### Getting Started
 
 1. Install dependencies: `npm install`
-2. Build the plugin: `gulp`
+2. Build the plugin: `npm run build`
 3. Activate the plugin in WordPress
 
 == Screenshots ==
