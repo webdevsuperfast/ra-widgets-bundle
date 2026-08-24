@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 ?>
 <div class="cta-widget">
 	<div class="cta-wrapper">

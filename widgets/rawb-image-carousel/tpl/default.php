@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $widget_title = isset( $instance['title'] ) ? $instance['title'] : '';
 
 if ( $widget_title ) {
@@ -30,18 +34,19 @@ $attr = array(
 );
 
 $attributes = array(
-	'id'            => 'image-carousel-' . (int) $widget_id,
-	'items'         => $slides,
-	'navigation'    => $navigation ? 'true' : 'false',
-	'pagination'    => $pagination ? 'true' : 'false',
-	'autoplay'      => $autoplay ? 'true' : 'false',
-	'smartspeed'    => $duration,
-	'lazyload'      => $lazyload ? 'true' : 'false',
-	'center'        => $center ? 'true' : 'false',
-	'slidesmobile'  => $slides_mobile,
-	'slidestablet'  => $slides_tablet,
-	'loop'          => $loop ? 'true' : 'false',
-	'margin'        => $margin,
+	'id'              => 'image-carousel-' . (int) $widget_id,
+	'items'           => $slides,
+	'navigation'      => $navigation ? 'true' : 'false',
+	'pagination'      => $pagination ? 'true' : 'false',
+	'autoplay'        => $autoplay ? 'true' : 'false',
+	'smartspeed'      => $duration,
+	'autoplayspeed'   => $speed,
+	'lazyload'        => $lazyload ? 'true' : 'false',
+	'center'          => $center ? 'true' : 'false',
+	'slidesmobile'    => $slides_mobile,
+	'slidestablet'    => $slides_tablet,
+	'loop'            => $loop ? 'true' : 'false',
+	'margin'          => $margin,
 );
 
 wp_localize_script( 'rawb-widgets-js', 'imagecarousel' . (int) $widget_id, $attributes );
@@ -59,8 +64,7 @@ if ( is_array( $images ) && ! is_wp_error( $images ) ) :
 			<?php
 			foreach ( $images as $image ) :
 				$image_link = isset( $image['link'] ) ? ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $image['link'] ) : esc_url( $image['link'] ) ) : '';
-				$imagesource = wp_get_attachment_image_src( $image['image'], 'full' );
-				?>
+			?>
 				<div class="swiper-slide">
 					<?php if ( ! empty( $image_link ) ) : ?>
 						<a href="<?php echo esc_url( $image_link ); ?>">

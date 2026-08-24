@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $classes = array();
 $classes[] = 'headline-widget';
 $classes[] = sanitize_html_class( $class );

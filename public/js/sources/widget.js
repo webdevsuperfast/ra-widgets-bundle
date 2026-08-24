@@ -28,7 +28,8 @@ function slideshowInstance(instance) {
 		navigation = obj.navigation == 'true',
 		pagination = obj.pagination == 'true',
 		autoplay = obj.autoplay == 'true',
-		speed = parseInt(obj.smartspeed),
+		duration = parseInt(obj.smartspeed),
+		speed = parseInt(obj.autoplayspeed),
 		lazyload = obj.lazyload == 'true',
 		center = obj.center == 'true',
 		slidesmobile = parseInt(obj.slidesmobile),
@@ -39,7 +40,7 @@ function slideshowInstance(instance) {
 	var config = {
 		slidesPerView: items,
 		spaceBetween: margin,
-		speed: speed,
+		speed: duration,
 		loop: loop,
 		centeredSlides: center,
 		breakpoints: {
@@ -87,7 +88,8 @@ function testimonialInstance(instance) {
 		navigation = obj.navigation == 'true',
 		pagination = obj.pagination == 'true',
 		autoplay = obj.autoplay == 'true',
-		speed = parseInt(obj.duration),
+		duration = parseInt(obj.duration),
+		speed = parseInt(obj.autoplayspeed),
 		lazyload = obj.lazyload == 'true',
 		center = obj.center == 'true',
 		slidesmobile = parseInt(obj.slidesMobile),
@@ -98,7 +100,7 @@ function testimonialInstance(instance) {
 	var config = {
 		slidesPerView: items,
 		spaceBetween: margin,
-		speed: speed,
+		speed: duration,
 		loop: loop,
 		centeredSlides: center,
 		breakpoints: {

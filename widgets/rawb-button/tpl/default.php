@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $classes = array();
 $classes[] = 'btn';
 $classes[] = 'btn-' . sanitize_html_class( $design );
@@ -23,16 +27,38 @@ $attributes['href'] = ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $url ) :
 $attributes['id'] = 'btn-' . (int) $widget_id;
 $attributes['data-instance'] = (int) $widget_id;
 
-if ( is_array( $attrs ) && ! is_wp_error( $attrs ) ) {
-	foreach ( $attrs as $attr ) {
-		$att = isset( $attr['attribute'] ) ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $attr['attribute'] ) : '';
-		$val = isset( $attr['value'] ) ? $attr['value'] : '';
+if ( '_blank' === $target ) {
+	$attributes['rel'] = 'noopener noreferrer';
+}
 
-		if ( $att ) {
-			$attributes[ $att ] = $val;
+	if ( is_array( $attrs ) && ! is_wp_error( $attrs ) ) {
+		$allowed_attr_prefixes = array( 'data-', 'aria-' );
+		$allowed_attrs         = array( 'rel', 'title' );
+
+		foreach ( $attrs as $attr ) {
+			$att = isset( $attr['attribute'] ) ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $attr['attribute'] ) : '';
+			$val = isset( $attr['value'] ) ? $attr['value'] : '';
+
+			if ( ! $att ) {
+				continue;
+			}
+
+			$allowed = false;
+			if ( in_array( $att, $allowed_attrs, true ) ) {
+				$allowed = true;
+			}
+			foreach ( $allowed_attr_prefixes as $prefix ) {
+				if ( strpos( $att, $prefix ) === 0 ) {
+					$allowed = true;
+					break;
+				}
+			}
+
+			if ( $allowed ) {
+				$attributes[ $att ] = $val;
+			}
 		}
 	}
-}
 ?>
 
 <a 

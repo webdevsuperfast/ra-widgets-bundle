@@ -7,6 +7,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class RAWB_Testimonial_Widget
  *
@@ -25,19 +29,6 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 			),
 			array(),
 			array(
-				'author' => array(
-					'type' => 'text',
-					'label' => __( 'Author', 'ra-widgets-bundle' ),
-				),
-				'quote' => array(
-					'type' => 'textarea',
-					'label' => __( 'Quote', 'ra-widgets-bundle' ),
-				),
-				'avatar' => array(
-					'type' => 'media',
-					'label' => __( 'Avatar', 'ra-widgets-bundle' ),
-					'library' => 'image',
-				),
 				'slides' => array(
 					'type'    => 'number',
 					'label'   => __( 'Slides per view', 'ra-widgets-bundle' ),
@@ -156,9 +147,6 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 	 */
 	public function get_template_variables( $instance, $args ) {
 		return array(
-			'author'         => isset( $instance['author'] ) ? $instance['author'] : '',
-			'quote'          => isset( $instance['quote'] ) ? $instance['quote'] : '',
-			'avatar'         => isset( $instance['avatar'] ) ? wp_get_attachment_image( $instance['avatar'], 'thumbnail' ) : '',
 			'slides'         => isset( $instance['slides'] ) ? (int) $instance['slides'] : 1,
 			'navigation'     => isset( $instance['navigation'] ) ? (bool) $instance['navigation'] : false,
 			'pagination'     => isset( $instance['pagination'] ) ? (bool) $instance['pagination'] : false,

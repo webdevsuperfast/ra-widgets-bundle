@@ -7,6 +7,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class RAWB_CTA_Widget
  *
@@ -172,13 +176,13 @@ class RAWB_CTA_Widget extends SiteOrigin_Widget {
 	 */
 	public function modify_instance( $instance ) {
 
-		if ( empty( $instance['title'] ) ) {
+		if ( empty( $instance['title'] ) && isset( $instance['headline'] ) ) {
 			$instance['title'] = $instance['headline'];
 
 			unset( $instance['headline'] );
 		}
 
-		if ( empty( $instance['subtitle'] ) ) {
+		if ( empty( $instance['subtitle'] ) && isset( $instance['subheadline'] ) ) {
 			$instance['subtitle'] = $instance['subheadline'];
 
 			unset( $instance['subheadline'] );

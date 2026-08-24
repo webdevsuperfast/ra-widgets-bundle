@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $widget_title = isset( $title ) ? $title : '';
 unset( $title );
 
@@ -33,7 +37,8 @@ $link_target = ( ! empty( $target ) ) ? '_blank' : '_self';
 	<?php
 	if ( ! empty( $url ) ) :
 		$link_url = ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $url ) : esc_url( $url ) );
-		printf( '<a href="%1$s" target="%2$s" title="%3$s">', esc_url( $link_url ), esc_attr( $link_target ), esc_attr( $widget_title ) );
+		$rel_attr = ( '_blank' === $link_target ) ? ' rel="noopener noreferrer"' : '';
+		printf( '<a href="%1$s" target="%2$s"%3$s title="%4$s">', esc_url( $link_url ), esc_attr( $link_target ), esc_attr( $rel_attr ), esc_attr( $widget_title ) );
 	endif;
 	?>
 		<?php echo wp_get_attachment_image( $image, $size, null, $attributes ); ?>

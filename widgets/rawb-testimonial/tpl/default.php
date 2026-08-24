@@ -5,6 +5,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $widget_id = isset( $args['widget_id'] ) ? $args['widget_id'] : '';
 $widget_id = preg_replace( '/[^0-9]/', '', $widget_id );
 
@@ -25,21 +29,21 @@ $attributes = array(
 $testimonial_id = 'testimonial-' . (int) $widget_id;
 
 $vars = array(
-	'id'            => $testimonial_id,
-	'items'         => $slides,
-	'margin'        => $margin,
-	'duration'      => $duration,
-	'speed'         => $speed,
-	'autoplay'      => $autoplay ? 'true' : 'false',
-	'navigation'    => $navigation ? 'true' : 'false',
-	'pagination'    => $pagination ? 'true' : 'false',
-	'autowidth'     => false,
-	'lazyload'      => $lazyload ? 'true' : 'false',
-	'center'        => $center ? 'true' : 'false',
-	'mergefit'      => false,
-	'loop'          => $loop ? 'true' : 'false',
-	'slidesMobile'  => $slides_mobile,
-	'slidesTablet'  => $slides_tablet,
+	'id'              => $testimonial_id,
+	'items'           => $slides,
+	'margin'          => $margin,
+	'duration'        => $duration,
+	'autoplayspeed'   => $speed,
+	'autoplay'        => $autoplay ? 'true' : 'false',
+	'navigation'      => $navigation ? 'true' : 'false',
+	'pagination'      => $pagination ? 'true' : 'false',
+	'autowidth'       => false,
+	'lazyload'        => $lazyload ? 'true' : 'false',
+	'center'          => $center ? 'true' : 'false',
+	'mergefit'        => false,
+	'loop'            => $loop ? 'true' : 'false',
+	'slidesMobile'    => $slides_mobile,
+	'slidesTablet'    => $slides_tablet,
 );
 
 $post_args = array(
@@ -106,9 +110,7 @@ $loop_query = new WP_Query( $post_args );
 	<div class="swiper-button-prev"></div>
 	<div class="swiper-button-next"></div>
 	<?php wp_reset_postdata(); ?>
-
+	</div>
 	<?php else : ?>
 		<?php echo esc_html__( 'No testimonials found.', 'ra-widgets-bundle' ); ?>
-
-	</div>
 	<?php endif; ?>

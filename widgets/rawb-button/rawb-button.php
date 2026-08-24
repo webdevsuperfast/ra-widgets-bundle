@@ -8,6 +8,10 @@
  * @package RA_Widgets_Bundle
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class RAWB_Button_Widget
  *
@@ -118,15 +122,16 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 							'label' => __( 'Border radius', 'ra-widgets-bundle' ),
 							'default' => '3',
 						),
-						'padding' => array(
-							'type' => 'number',
-							'label' => __( 'Top &amp; Bottom Padding', 'ra-widgets-bundle' ),
-							'default' => '',
-						),
-						'width' => array(
-							'type' => 'number',
-							'label' => __( 'Width', 'ra-widgets-bundle' ),
-						),
+			'padding' => array(
+				'type'    => 'number',
+				'label'   => __( 'Top &amp; Bottom Padding', 'ra-widgets-bundle' ),
+				'default' => 0,
+			),
+			'width' => array(
+				'type'    => 'number',
+				'label'   => __( 'Width', 'ra-widgets-bundle' ),
+				'default' => 0,
+			),
 					),
 				),
 				'icon' => array(
@@ -165,14 +170,14 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 						),
 					),
 				),
-				'template' => array(
-					'type' => 'select',
-					'label' => __( 'Template', 'ra-widgets-bundle' ),
-					'default' => 'none',
-					'options' => array(
-						'default' => __( 'Default', 'ra-widgets-bundle' ),
-					),
+			'template' => array(
+				'type' => 'select',
+				'label' => __( 'Template', 'ra-widgets-bundle' ),
+				'default' => 'default',
+				'options' => array(
+					'default' => __( 'Default', 'ra-widgets-bundle' ),
 				),
+			),
 			),
 			plugin_dir_path( __FILE__ )
 		);
@@ -267,8 +272,8 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 			'text_size' => $instance['settings']['text_size'] . 'px',
 			'border' => $instance['settings']['border'] . 'px',
 			'border_radius' => $instance['settings']['border_radius'] . 'px',
-			'padding' => $instance['settings']['padding'] . 'px',
-			'width' => $instance['settings']['width'] . 'px',
+			'padding' => ! empty( $instance['settings']['padding'] ) ? $instance['settings']['padding'] . 'px' : '0',
+			'width' => ! empty( $instance['settings']['width'] ) ? $instance['settings']['width'] . 'px' : '0',
 			'icon' => $instance['icon']['icon'],
 			'icon_size' => $instance['icon']['size'] . 'px',
 			'icon_color' => $instance['icon']['color'],
