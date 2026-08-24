@@ -5,3 +5,4 @@ dploy.yaml
 vendor
 .DS_Store
 .agents/
+.claude/
