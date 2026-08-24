@@ -7,23 +7,23 @@
       "skillPath": "skills/caveman/SKILL.md",
       "computedHash": "1902fa0b569912d0c05736d8d98a72097d9b82719aac88c0c1d03bb546f9176d"
     },
+    "code-review": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "computedHash": "1d5e7242a98674635be79ab310cdda0e555d36a9903d2526ebf4263d0b7997ca"
+    },
     "esbuild": {
       "source": "claude-dev-suite/claude-dev-suite",
       "sourceType": "github",
       "skillPath": "skills/build-tools/esbuild/SKILL.md",
       "computedHash": "7b3d67963ced927e131d85fd5ea8c31373f15f5d6dda46f147dcf3b364e3b6ec"
     },
-    "fuck-slop": {
-      "source": "JuliusBrussee/skills",
-      "sourceType": "github",
-      "skillPath": "skills/fuck-slop/SKILL.md",
-      "computedHash": "17ae400cf721c286c187c6613795091c4fb81aed02ce52cc23e86c2f6b170f4d"
-    },
     "git-workflow": {
       "source": "netresearch/git-workflow-skill",
       "sourceType": "github",
       "skillPath": "skills/git-workflow/SKILL.md",
-      "computedHash": "9fb74279c91bb22f8ea254d6ee8276e88497f8f0853151d9b8cc6b8ac263c350"
+      "computedHash": "3f6e39f98870477d33e0d71d3429a687b1cf9d6deaec8eb934890463879fe995"
     },
     "interface-kit": {
       "source": "JuliusBrussee/skills",
@@ -48,6 +48,12 @@
       "sourceType": "github",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "computedHash": "cd61afd28f594e8b6712b61749209cbb4466e3eec4e4223793bbd97fc85c1b63"
+    },
+    "wayfinder": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/wayfinder/SKILL.md",
+      "computedHash": "f343ecf46157cb645a5494644418308ad95391e9fc696faa47ae5a412bf5f6e4"
     },
     "wp-performance": {
       "source": "Wordpress/agent-skills",
