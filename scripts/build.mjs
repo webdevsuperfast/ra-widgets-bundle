@@ -21,24 +21,25 @@ async function buildSwiperCSS() {
     await mkdir(publicCssDir, { recursive: true });
   }
 
+  const sourceFile = 'node_modules/swiper/swiper-bundle.css';
+  if (!existsSync(sourceFile)) {
+    return;
+  }
+
   if (existsSync(targetFile)) {
-    const targetStats = await stat(targetFile);
-    if (Date.now() - targetStats.mtimeMs < 300000) {
+    const [targetStats, sourceStats] = await Promise.all([stat(targetFile), stat(sourceFile)]);
+    if (targetStats.mtimeMs >= sourceStats.mtimeMs) {
       return;
     }
   }
 
   console.log('[CSS] Building Swiper...');
-  const sourceFile = 'node_modules/swiper/swiper-bundle.css';
-
-  if (existsSync(sourceFile)) {
-    const content = await readFile(sourceFile, 'utf8');
-    const result = await postcss([autoprefixer(), cssnano({ preset: 'default' })]).process(content, {
-      from: undefined,
-    });
-    await writeFile(targetFile, result.css);
-    console.log(`[CSS] Swiper compiled to ${targetFile}`);
-  }
+  const content = await readFile(sourceFile, 'utf8');
+  const result = await postcss([autoprefixer(), cssnano({ preset: 'default' })]).process(content, {
+    from: undefined,
+  });
+  await writeFile(targetFile, result.css);
+  console.log(`[CSS] Swiper compiled to ${targetFile}`);
 }
 
 async function buildWidgetCSS() {
