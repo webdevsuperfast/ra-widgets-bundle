@@ -72,17 +72,19 @@ class RAWB_Widgets_Bundle {
 
 		wp_register_script( 'rawb-widgets-js', plugin_dir_url( __FILE__ ) . 'public/js/widget.min.js', array(), RAWB_VERSION, true );
 	}
-
 }
 
 /**
  * Register widget folder early so SiteOrigin scanner finds widgets.
  * Hook at file scope (not inside class constructor) to beat SiteOrigin's plugins_loaded scan.
  */
-add_filter( 'siteorigin_widgets_widget_folders', function ( $folders ) {
-	$folders[] = plugin_dir_path( __FILE__ ) . 'widgets/';
-	return $folders;
-} );
+add_filter(
+	'siteorigin_widgets_widget_folders',
+	function ( $folders ) {
+		$folders[] = plugin_dir_path( __FILE__ ) . 'widgets/';
+		return $folders;
+	}
+);
 
 /**
  * Register testimonial CPT if not already registered.

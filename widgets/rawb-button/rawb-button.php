@@ -122,16 +122,16 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 							'label' => __( 'Border radius', 'ra-widgets-bundle' ),
 							'default' => '3',
 						),
-			'padding' => array(
-				'type'    => 'number',
-				'label'   => __( 'Top &amp; Bottom Padding', 'ra-widgets-bundle' ),
-				'default' => 0,
-			),
-			'width' => array(
-				'type'    => 'number',
-				'label'   => __( 'Width', 'ra-widgets-bundle' ),
-				'default' => 0,
-			),
+						'padding' => array(
+							'type'    => 'number',
+							'label'   => __( 'Top &amp; Bottom Padding', 'ra-widgets-bundle' ),
+							'default' => 0,
+						),
+						'width' => array(
+							'type'    => 'number',
+							'label'   => __( 'Width', 'ra-widgets-bundle' ),
+							'default' => 0,
+						),
 					),
 				),
 				'icon' => array(
@@ -170,14 +170,14 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 						),
 					),
 				),
-			'template' => array(
-				'type' => 'select',
-				'label' => __( 'Template', 'ra-widgets-bundle' ),
-				'default' => 'default',
-				'options' => array(
-					'default' => __( 'Default', 'ra-widgets-bundle' ),
+				'template' => array(
+					'type' => 'select',
+					'label' => __( 'Template', 'ra-widgets-bundle' ),
+					'default' => 'default',
+					'options' => array(
+						'default' => __( 'Default', 'ra-widgets-bundle' ),
+					),
 				),
-			),
 			),
 			plugin_dir_path( __FILE__ )
 		);
