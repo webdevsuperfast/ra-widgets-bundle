@@ -63,26 +63,20 @@ if ( is_array( $images ) && ! is_wp_error( $images ) ) :
 		<div class="swiper-wrapper">
 			<?php
 			foreach ( $images as $image ) :
+				if ( empty( $image['image'] ) ) {
+					continue;
+				}
 				$image_link = isset( $image['link'] ) ? ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $image['link'] ) : esc_url( $image['link'] ) ) : '';
+				$image_attr = $lazyload ? array( 'loading' => 'lazy' ) : array();
 			?>
 				<div class="swiper-slide">
 					<?php if ( ! empty( $image_link ) ) : ?>
 						<a href="<?php echo esc_url( $image_link ); ?>">
 					<?php endif; ?>
 					<?php
+					echo wp_get_attachment_image( $image['image'], $size, false, $image_attr );
 					if ( $lazyload ) {
-						echo wp_get_attachment_image(
-							$image['image'],
-							$size,
-							null,
-							array(
-								'class'    => 'swiper-lazy',
-								'data-src' => wp_get_attachment_image_url( $image['image'], $size ),
-							)
-						);
 						echo '<div class="swiper-lazy-preloader"></div>';
-					} else {
-						echo wp_get_attachment_image( $image['image'], $size );
 					}
 					?>
 					<?php if ( ! empty( $image_link ) ) : ?>

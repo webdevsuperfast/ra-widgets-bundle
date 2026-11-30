@@ -30,15 +30,30 @@ if ( ! empty( $id ) ) {
 }
 
 // Link Target.
-$link_target = ( ! empty( $target ) ) ? '_blank' : '_self';
+$link_target = isset( $target ) && '_blank' === $target ? '_blank' : '_self';
 ?>
 <div class="image-widget">
 	<?php echo wp_kses_post( ( ! empty( $autop ) ) ? wpautop( $before, false ) : $before ); ?>
 	<?php
 	if ( ! empty( $url ) ) :
-		$link_url = ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $url ) : esc_url( $url ) );
-		$rel_attr = ( '_blank' === $link_target ) ? ' rel="noopener noreferrer"' : '';
-		printf( '<a href="%1$s" target="%2$s"%3$s title="%4$s">', esc_url( $link_url ), esc_attr( $link_target ), esc_attr( $rel_attr ), esc_attr( $widget_title ) );
+		$link_attrs = array(
+			'href'   => $url,
+			'target' => $link_target,
+			'title'  => $widget_title,
+		);
+		if ( '_blank' === $link_target ) {
+			$link_attrs['rel'] = 'noopener noreferrer';
+		}
+		echo '<a';
+		foreach ( $link_attrs as $name => $value ) {
+			if ( 'href' === $name ) {
+				$href = function_exists( 'sow_esc_url' ) ? sow_esc_url( $value ) : esc_url( $value );
+				printf( ' href="%s"', esc_url( $href ) );
+			} else {
+				printf( ' %s="%s"', esc_attr( $name ), esc_attr( $value ) );
+			}
+		}
+		echo '>';
 	endif;
 	?>
 		<?php echo wp_get_attachment_image( $image, $size, null, $attributes ); ?>

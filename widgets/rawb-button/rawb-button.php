@@ -198,26 +198,29 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function get_template_variables( $instance, $args ) {
+		$settings = isset( $instance['settings'] ) && is_array( $instance['settings'] ) ? $instance['settings'] : array();
+		$icon     = isset( $instance['icon'] ) && is_array( $instance['icon'] ) ? $instance['icon'] : array();
+
 		$variables = array(
-			'title' => $instance['text'],
-			'class' => $instance['class'],
-			'target' => $instance['target'],
-			'url' => $instance['url'],
-			'design' => $instance['settings']['design'],
-			'background' => $instance['settings']['background'],
-			'background_hover' => $instance['settings']['background_hover'],
-			'text_color' => $instance['settings']['text_color'],
-			'text_hover' => $instance['settings']['text_hover'],
-			'text_size' => $instance['settings']['text_size'],
-			'border' => $instance['settings']['border'],
-			'border_radius' => $instance['settings']['border_radius'],
-			'padding' => $instance['settings']['padding'],
-			'width' => $instance['settings']['width'],
-			'icon' => $instance['icon']['icon'],
-			'icon_size' => $instance['icon']['size'],
-			'icon_color' => $instance['icon']['color'],
-			'icon_position' => $instance['icon']['position'],
-			'attrs' => $instance['attributes'],
+			'title' => isset( $instance['text'] ) ? $instance['text'] : '',
+			'class' => isset( $instance['class'] ) ? $instance['class'] : '',
+			'target' => isset( $instance['target'] ) ? $instance['target'] : '_self',
+			'url' => isset( $instance['url'] ) ? $instance['url'] : '',
+			'design' => isset( $settings['design'] ) ? $settings['design'] : 'rounded',
+			'background' => isset( $settings['background'] ) ? $settings['background'] : '',
+			'background_hover' => isset( $settings['background_hover'] ) ? $settings['background_hover'] : '',
+			'text_color' => isset( $settings['text_color'] ) ? $settings['text_color'] : '#fff',
+			'text_hover' => isset( $settings['text_hover'] ) ? $settings['text_hover'] : '#fff',
+			'text_size' => isset( $settings['text_size'] ) ? $settings['text_size'] : '16',
+			'border' => isset( $settings['border'] ) ? $settings['border'] : '1',
+			'border_radius' => isset( $settings['border_radius'] ) ? $settings['border_radius'] : '3',
+			'padding' => isset( $settings['padding'] ) ? $settings['padding'] : 0,
+			'width' => isset( $settings['width'] ) ? $settings['width'] : 0,
+			'icon' => isset( $icon['icon'] ) ? $icon['icon'] : '',
+			'icon_size' => isset( $icon['size'] ) ? $icon['size'] : '16',
+			'icon_color' => isset( $icon['color'] ) ? $icon['color'] : '#fff',
+			'icon_position' => isset( $icon['position'] ) ? $icon['position'] : 'left',
+			'attrs' => isset( $instance['attributes'] ) && is_array( $instance['attributes'] ) ? $instance['attributes'] : array(),
 		);
 
 		return $variables;
@@ -240,7 +243,9 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 	 * @return string
 	 */
 	public function get_style_name( $instance ) {
-		switch ( $instance['settings']['design'] ) {
+		$design = isset( $instance['settings']['design'] ) ? $instance['settings']['design'] : 'rounded';
+
+		switch ( $design ) {
 			case 'rounded':
 			default:
 				return 'default';
@@ -264,21 +269,24 @@ class RAWB_Button_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function get_less_variables( $instance ) {
+		$settings = isset( $instance['settings'] ) && is_array( $instance['settings'] ) ? $instance['settings'] : array();
+		$icon     = isset( $instance['icon'] ) && is_array( $instance['icon'] ) ? $instance['icon'] : array();
+
 		return array(
-			'background' => $instance['settings']['background'],
-			'background_hover' => $instance['settings']['background_hover'],
-			'text_color' => $instance['settings']['text_color'],
-			'text_hover' => $instance['settings']['text_hover'],
-			'text_size' => $instance['settings']['text_size'] . 'px',
-			'border' => $instance['settings']['border'] . 'px',
-			'border_radius' => $instance['settings']['border_radius'] . 'px',
-			'padding' => ! empty( $instance['settings']['padding'] ) ? $instance['settings']['padding'] . 'px' : '0',
-			'width' => ! empty( $instance['settings']['width'] ) ? $instance['settings']['width'] . 'px' : '0',
-			'icon' => $instance['icon']['icon'],
-			'icon_size' => $instance['icon']['size'] . 'px',
-			'icon_color' => $instance['icon']['color'],
-			'icon_hover' => $instance['icon']['color_hover'],
-			'icon_position' => $instance['icon']['position'],
+			'background' => isset( $settings['background'] ) ? $settings['background'] : '',
+			'background_hover' => isset( $settings['background_hover'] ) ? $settings['background_hover'] : '',
+			'text_color' => isset( $settings['text_color'] ) ? $settings['text_color'] : '#fff',
+			'text_hover' => isset( $settings['text_hover'] ) ? $settings['text_hover'] : '#fff',
+			'text_size' => ( isset( $settings['text_size'] ) ? $settings['text_size'] : '16' ) . 'px',
+			'border' => ( isset( $settings['border'] ) ? $settings['border'] : '1' ) . 'px',
+			'border_radius' => ( isset( $settings['border_radius'] ) ? $settings['border_radius'] : '3' ) . 'px',
+			'padding' => ! empty( $settings['padding'] ) ? $settings['padding'] . 'px' : '0',
+			'width' => ! empty( $settings['width'] ) ? $settings['width'] . 'px' : '0',
+			'icon' => isset( $icon['icon'] ) ? $icon['icon'] : '',
+			'icon_size' => ( isset( $icon['size'] ) ? $icon['size'] : '16' ) . 'px',
+			'icon_color' => isset( $icon['color'] ) ? $icon['color'] : '#fff',
+			'icon_hover' => isset( $icon['color_hover'] ) ? $icon['color_hover'] : '#fff',
+			'icon_position' => isset( $icon['position'] ) ? $icon['position'] : 'left',
 		);
 	}
 

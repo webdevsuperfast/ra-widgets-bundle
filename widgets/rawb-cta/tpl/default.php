@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="cta-wrapper">
 		<?php if ( ! empty( $display_image ) ) { ?>
 			<div class="cta-image">
-				<?php $this->sub_widget( 'RAWB_Image_Widget', $args, $instance['image'] ); ?>
+				<?php $this->sub_widget( 'RAWB_Image_Widget', $args, isset( $instance['image'] ) && is_array( $instance['image'] ) ? $instance['image'] : array() ); ?>
 			</div>
 		<?php } ?>
 		<div class="cta-text">
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 		<?php if ( ! empty( $display_button ) ) { ?>
 			<div class="cta-button">
-				<?php $this->sub_widget( 'RAWB_Button_Widget', $args, $instance['button'] ); ?>
+				<?php $this->sub_widget( 'RAWB_Button_Widget', $args, isset( $instance['button'] ) && is_array( $instance['button'] ) ? $instance['button'] : array() ); ?>
 			</div>
 		<?php } ?>
 	</div>

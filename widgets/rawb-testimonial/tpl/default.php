@@ -78,21 +78,16 @@ $loop_query = new WP_Query( $post_args );
 				<div class="testimonial-copy">
 					<?php if ( has_post_thumbnail() ) { ?>
 						<div class="testimonial-image">
-							<?php if ( $lazyload ) { ?>
-								<?php
-								echo get_the_post_thumbnail(
-									get_the_ID(),
-									$size,
-									array(
-										'class'    => 'swiper-lazy',
-										'data-src' => get_the_post_thumbnail_url( get_the_ID(), $size ),
-									)
-								);
-								?>
-								<div class="swiper-lazy-preloader"></div>
-							<?php } else { ?>
-								<?php echo get_the_post_thumbnail( get_the_ID(), $size ); ?>
-							<?php } ?>
+							<?php
+							echo get_the_post_thumbnail(
+								get_the_ID(),
+								$size,
+								$lazyload ? array( 'loading' => 'lazy' ) : array()
+							);
+							if ( $lazyload ) {
+								echo '<div class="swiper-lazy-preloader"></div>';
+							}
+							?>
 						</div>
 					<?php } ?>
 					<div class="testimonial-content">

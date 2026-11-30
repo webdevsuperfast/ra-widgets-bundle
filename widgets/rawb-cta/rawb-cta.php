@@ -124,7 +124,7 @@ class RAWB_CTA_Widget extends SiteOrigin_Widget {
 	 * @return string
 	 */
 	public function get_template_name( $instance ) {
-		switch ( $instance['settings']['design'] ) {
+		switch ( isset( $instance['settings']['design'] ) ? $instance['settings']['design'] : 'default' ) {
 			case 'default':
 			default:
 				return 'default';

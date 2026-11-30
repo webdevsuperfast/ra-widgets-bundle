@@ -38,6 +38,15 @@ class RAWB_Image_Widget extends SiteOrigin_Widget {
 					'type' => 'link',
 					'label' => __( 'Link', 'ra-widgets-bundle' ),
 				),
+				'target' => array(
+					'type'    => 'select',
+					'label'   => __( 'Link target', 'ra-widgets-bundle' ),
+					'default' => '_self',
+					'options' => array(
+						'_self'  => __( 'Self', 'ra-widgets-bundle' ),
+						'_blank' => __( 'Blank', 'ra-widgets-bundle' ),
+					),
+				),
 				'caption' => array(
 					'type' => 'text',
 					'label' => __( 'Caption', 'ra-widgets-bundle' ),
@@ -103,12 +112,16 @@ class RAWB_Image_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function get_template_variables( $instance, $args ) {
+		$link = isset( $instance['link'] ) ? $instance['link'] : '';
+		if ( is_array( $link ) ) {
+			$link = isset( $link['url'] ) ? $link['url'] : '';
+		}
+
 		return array(
 			'image'     => ! empty( $instance['image'] ) ? $instance['image'] : '',
 			'size'      => isset( $instance['size'] ) ? $instance['size'] : 'full',
-			'link'      => isset( $instance['link'] ) ? $instance['link'] : array(),
-			'url'       => ! empty( $instance['link']['url'] ) ? $instance['link']['url'] : '',
-			'target'    => ! empty( $instance['link']['target'] ) ? $instance['link']['target'] : '_self',
+			'url'       => $link,
+			'target'    => isset( $instance['target'] ) && '_blank' === $instance['target'] ? '_blank' : '_self',
 			'caption'   => isset( $instance['caption'] ) ? $instance['caption'] : '',
 			'class'     => isset( $instance['class'] ) ? $instance['class'] : '',
 			'alignment' => isset( $instance['alignment'] ) ? $instance['alignment'] : '',
