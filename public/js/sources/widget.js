@@ -72,9 +72,7 @@ function slideshowInstance(instance) {
 	}
 
 	if (lazyload) {
-		config.lazy = {
-			loadPrevNext: true,
-		};
+		config.lazyPreloadPrevNext = 1;
 	}
 
 	new Swiper('#' + sid, config);
@@ -132,9 +130,7 @@ function testimonialInstance(instance) {
 	}
 
 	if (lazyload) {
-		config.lazy = {
-			loadPrevNext: true,
-		};
+		config.lazyPreloadPrevNext = 1;
 	}
 
 	new Swiper('#' + sid, config);
