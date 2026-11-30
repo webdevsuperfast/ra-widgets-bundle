@@ -59,6 +59,15 @@ Base styles are built with Tailwind CSS 4 through PostCSS. Themes can override o
 
 Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigin Widgets Bundle lets themes override those templates. See the [SiteOrigin Widgets Bundle documentation](https://siteorigin.com/docs/widgets-bundle/) for the template override locations.
 
+== Screenshots ==
+
+1. Image widget settings: image, link, caption, size, alignment, and custom attributes.
+2. Testimonial widget settings: slideshow options and testimonial query controls.
+3. Headline widget settings: title, subtitle, and heading tag.
+4. Call to Action widget settings: combined image and button sections.
+5. Button widget settings: text, link, design, colors, and icon options.
+6. Image Carousel widget settings: slides, autoplay, navigation, and layout options.
+
 == Other Notes ==
 
 = Development =
