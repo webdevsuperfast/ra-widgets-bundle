@@ -80,9 +80,9 @@ i18n: all PHP strings via `__()`/`esc_html__()` with domain `ra-widgets-bundle` 
 
 ## Testing & QA
 
-No tests, no CI. Verified absent: `tests/` dir, `phpunit.xml*`, `phpstan.neon`, `jest/vitest/eslint/stylelint/tsconfig`, `.github/` workflows. Do not add test infrastructure unasked.
+No PHP/JS test suites. CI lives in `.github/workflows/`: `deploy.yml` (PHPCS lint on PR/push, tag-gated build + WordPress.org SVN deploy + GitHub release), `security.yml` (dependency review, OSV, Semgrep, TruffleHog), `wordpress-org-assets.yml` (readme/assets sync), plus `.github/dependabot.yml`. Do not add test infrastructure unasked.
 
-- PHP lint: `vendor/bin/phpcs` (whole repo may OOM on bundled `widget.min.js`; exclude `public/js/` or raise memory: `vendor/bin/phpcs --standard=phpcs.xml widgets lib ra-widgets-bundle.php`).
+- PHP lint: `vendor/bin/phpcs` (whole repo may OOM on bundled `widget.min.js`; exclude `public/js/` or raise memory: `vendor/bin/phpcs --standard=phpcs.xml widgets lib ra-widgets-bundle.php`). CI gates errors only (`--warning-severity=0`) on explicit paths; `phpcs.xml` disables `Universal.Files.SeparateFunctionsFromOO` because the entrypoint mixes the bootstrap class with file-scope hooks.
 - Auto-fix: `vendor/bin/phpcbf` (same ruleset, not in composer scripts).
 - JS/CSS QA is `npm run build` succeeding.
 - Manual QA requires SiteOrigin Widgets Bundle active (widgets untestable without it) plus `testimonial` posts for the testimonial widget.
