@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-WordPress plugin (v1.0.3, text domain `ra-widgets-bundle`) providing 6 widgets via the **SiteOrigin Widgets Bundle** API. Hard dependency: `SiteOrigin_Widget` base class lives in the SiteOrigin plugin, not this repo.
+WordPress plugin (v2.0, text domain `ra-widgets-bundle`) providing 6 widgets via the **SiteOrigin Widgets Bundle** API. Hard dependency: `SiteOrigin_Widget` base class lives in the SiteOrigin plugin, not this repo.
 
 Widgets: `rawb-button`, `rawb-cta`, `rawb-headline`, `rawb-image`, `rawb-image-carousel`, `rawb-testimonial`.
 
@@ -64,7 +64,7 @@ i18n: all PHP strings via `__()`/`esc_html__()` with domain `ra-widgets-bundle` 
 
 ## Important Files
 
-- `ra-widgets-bundle.php` — entrypoint: `RAWB_VERSION` (1.0.3, keep in sync with `readme.txt` Stable tag + header `Version`), `rawb_activate()` (deactivates + `wp_die()` if no `SiteOrigin_Widget`), `RAWB_Widgets_Bundle`, CPT registration, `rawb_bootstrap()` + `rawb_missing_dependency_notice()`.
+- `ra-widgets-bundle.php` — entrypoint: `RAWB_VERSION` (2.0, keep in sync with `readme.txt` Stable tag + header `Version`), `rawb_activate()` (deactivates + `wp_die()` if no `SiteOrigin_Widget`), `RAWB_Widgets_Bundle`, CPT registration, `rawb_bootstrap()` + `rawb_missing_dependency_notice()`.
 - `widgets/rawb-button/rawb-button.php` — richest pattern reference: repeater, `section` groups, `get_less_variables()`, `get_style_name()`, `modify_instance()`.
 - `widgets/rawb-cta/rawb-cta.php` — composite reference: `type => widget` nesting, `modify_child_widget_form()`, conditional `include_widget()`.
 - `widgets/rawb-image-carousel/tpl/default.php:52`, `widgets/rawb-testimonial/tpl/default.php:61` — `wp_localize_script()` Swiper pattern.

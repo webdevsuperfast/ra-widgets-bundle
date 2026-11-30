@@ -10,7 +10,7 @@
  * Plugin Name: RA Widgets Bundle
  * Plugin URI: https://github.com/webdevsuperfast/ra-widgets-bundle
  * Description: A collection of widgets for WordPress built using the SiteOrigin Widgets API.
- * Version:    1.0.3
+ * Version:    2.0
  * Requires at least: 4.7
  * Requires PHP: 7.4
  * Author:     Rotsen Mark Acob
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RAWB_VERSION', '1.0.3' );
+define( 'RAWB_VERSION', '2.0' );
 
 require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
 

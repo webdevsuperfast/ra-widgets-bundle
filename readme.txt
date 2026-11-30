@@ -5,7 +5,7 @@ Tags: siteorigin, siteorigin-widgets, widgets, page-builder, testimonials
 Requires at least: 4.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,7 +61,7 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 
 == Screenshots ==
 
-1. Image widget settings: image, link, caption, size, alignment, and custom attributes.
+1. Image widget settings: image, link, link target, caption, size, alignment, and custom attributes.
 2. Testimonial widget settings: slideshow options and testimonial query controls.
 3. Headline widget settings: title, subtitle, and heading tag.
 4. Call to Action widget settings: combined image and button sections.
@@ -76,6 +76,16 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 * [Tailwind CSS](https://tailwindcss.com/) - MIT License.
 
 == Changelog ==
+
+= 2.0 =
+* Replaced Owl Carousel with Swiper in the Image Carousel and Testimonial widgets.
+* Rebuilt the frontend styles and scripts with Tailwind CSS 4, esbuild, and PostCSS.
+* Added a link target option to the Image widget, with rel="noopener noreferrer" for new tabs.
+* Registered the testimonial post type automatically.
+* Hardened all widget templates with escaping, sanitization, and direct-access guards.
+* Fixed widgets failing to render when saved settings were missing keys.
+* Added safer defaults for Button padding, width, and template selection.
+* Updated the translation template and tested up to WordPress 7.1.
 
 = 1.0.3 =
 * Removed the popup content widget.
@@ -96,6 +106,9 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0 =
+Major release. Image Carousel and Testimonial now use Swiper, the testimonial post type is registered by the plugin, and widget markup changed. Review any custom widget templates before upgrading.
 
 = 1.0.3 =
 Removed the popup content widget and unused files.

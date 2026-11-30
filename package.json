@@ -1,6 +1,6 @@
 {
   "name": "ra-widgets-bundle",
-  "version": "1.0.0",
+  "version": "2.0",
   "description": "A collection of widgets for WordPress built using the SiteOrigin Widgets plugin API.",
   "repository": {
     "type": "git",
