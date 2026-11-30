@@ -1,9 +1,9 @@
 === RA Widgets Bundle ===
 Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
-Tags: siteorigin, siteorigin-page-builder, siteorigin-widgets, siteorigin-widgets-api, widgets, bundle
+Tags: siteorigin, siteorigin-page-builder, siteorigin-widgets, widgets, bundle
 Requires at least: 4.7
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
