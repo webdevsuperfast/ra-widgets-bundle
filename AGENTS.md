@@ -70,7 +70,7 @@ i18n: all PHP strings via `__()`/`esc_html__()` with domain `ra-widgets-bundle` 
 - `widgets/rawb-image-carousel/tpl/default.php:52`, `widgets/rawb-testimonial/tpl/default.php:61` — `wp_localize_script()` Swiper pattern.
 - `phpcs.xml` — WordPress standard, `WordPress.Files.FileName` severity 0, excludes `vendor/*`.
 - `package.json:26-31` — canonical script definitions; `composer.json` — PHPCS/WPCS dev-only, no scripts.
-- `readme.txt` — WordPress.org canonical readme (Requires 4.7, Tested 7.0, changelog); `README.md` — short build/feature overview.
+- `readme.txt` — WordPress.org canonical readme (Requires 4.7, Requires PHP 7.4, Tested 7.1, changelog); `README.md` — short build/feature overview.
 
 ## Runtime/Tooling Preferences
 
