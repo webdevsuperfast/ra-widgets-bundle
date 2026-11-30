@@ -10,6 +10,12 @@
         <severity>0</severity>
     </rule>
 
+    <!-- The plugin entrypoint intentionally mixes the bootstrap class with file-scope
+         hooks (see ra-widgets-bundle.php:81) so the SiteOrigin scanner finds widgets early. -->
+    <rule ref="Universal.Files.SeparateFunctionsFromOO">
+        <severity>0</severity>
+    </rule>
+
     <!-- Ignore vendor directory -->
     <exclude-pattern>vendor/*</exclude-pattern>
 </ruleset>
