@@ -11,6 +11,8 @@
  * Plugin URI: https://github.com/webdevsuperfast/ra-widgets-bundle
  * Description: A collection of widgets for WordPress built using the SiteOrigin Widgets API.
  * Version:    1.0.3
+ * Requires at least: 4.7
+ * Requires PHP: 7.4
  * Author:     Rotsen Mark Acob
  * Author URI: https://webdevsuperfast.github.io
  * License: GPL v2 or later
