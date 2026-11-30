@@ -15,19 +15,19 @@
   "author": "Rotsen Mark Acob",
   "license": "GPL-2.0",
   "devDependencies": {
-    "autoprefixer": "^9.8.4",
-    "chokidar": "^4.0.0",
+    "autoprefixer": "^10.7.0",
+    "chokidar": "^6.0.0",
     "css-mqpacker": "^7.0.0",
-    "cssnano": "^4.1.10",
-    "esbuild": "^0.25.0",
-    "postcss": "^8.5.0",
-    "tailwindcss": "^4.0.0",
-    "@tailwindcss/postcss": "^4.0.0",
-    "wp-pot": "^1.10.0"
+    "cssnano": "^9.9.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.33",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "wp-pot": "^1.10.2"
   },
   "private": true,
   "dependencies": {
-    "swiper": "^11"
+    "swiper": "^14"
   },
   "bugs": {
     "url": "https://github.com/webdevsuperfast/ra-widgets-bundle/issues"
