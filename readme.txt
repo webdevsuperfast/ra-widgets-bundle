@@ -70,23 +70,10 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 
 == Other Notes ==
 
-= Development =
-
-The plugin is built with Node.js:
-
-1. `npm install` - install dependencies.
-2. `npm run build` - build JavaScript with esbuild and CSS with PostCSS and Tailwind CSS 4.
-3. `npm run dev` - rebuild JavaScript on change.
-4. `npm run translate` - regenerate `languages/ra-widgets-bundle.pot`.
-
-Built assets are committed to the repository: `public/css/widget.css`, `public/css/swiper.css`, and `public/js/widget.min.js`.
-
 = Credits =
 
 * [Swiper](https://swiperjs.com/) - MIT License.
 * [Tailwind CSS](https://tailwindcss.com/) - MIT License.
-
-Source code is available at [github.com/webdevsuperfast/ra-widgets-bundle](https://github.com/webdevsuperfast/ra-widgets-bundle).
 
 == Changelog ==
 
