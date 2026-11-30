@@ -3,6 +3,7 @@
 .agents/
 .claude/
 .github/
+.wordpress-org/
 .gitignore
 .distignore
 .pcpignore
