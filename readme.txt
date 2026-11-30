@@ -1,155 +1,105 @@
 === RA Widgets Bundle ===
 Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
-Tags: siteorigin, siteorigin-page-builder, siteorigin-widgets, widgets, bundle
+Tags: siteorigin, siteorigin-widgets, widgets, page-builder, testimonials
 Requires at least: 4.7
 Tested up to: 7.1
+Requires PHP: 7.4
 Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A collection of widgets using the SiteOrigin Widgets API.
+A collection of six widgets for the SiteOrigin Widgets API: button, call to action, headline, image, carousel, and testimonials.
 
 == Description ==
 
-RA Widgets Bundle is a collection of widgets that uses the SiteOrigin Widgets API. It comes with minimal set of styles to let the end user take control of its look and behavior. It can also be extended through custom widget templates to suit your website needs and functions. 
+RA Widgets Bundle adds six widgets to the [SiteOrigin Widgets Bundle](https://wordpress.org/plugins/so-widgets-bundle/): Button, Call to Action, Headline, Image, Image Carousel, and Testimonial. Styles are intentionally minimal so themes can take full control of the look and behavior, and each widget can be replaced with a custom template.
 
-= Features =
+= Requirements =
 
-* SiteOrigin Widgets API
-* Developer-friendly(plugin provides minimal styles)
-* Use your own set of styles or template
-* Call-to-Action Widget
-* Button Widget
-* Image Widget
-* Image Carousel Widget
-* Testimonial Widget
-* Headline Widget
+* [SiteOrigin Widgets Bundle](https://wordpress.org/plugins/so-widgets-bundle/) installed and active. The widgets are not available without it.
+* WordPress 4.7 or later.
+* PHP 7.4 or later.
 
-= Call-to-Action Widget =
+= Included Widgets =
 
-It is a widget that combines the Image Widget and the Button Widget that lets you direct site visitors to a desired course of action hence the name call-to-action.
+* **Button** - link button with three predefined styles: default, flat, and wire.
+* **Call to Action** - combines the Image and Button widgets in one block.
+* **Headline** - headline with an optional subheadline.
+* **Image** - image with optional link, caption, and alignment controls.
+* **Image Carousel** - image slideshow powered by [Swiper](https://swiperjs.com/).
+* **Testimonial** - testimonial slideshow powered by [Swiper](https://swiperjs.com/), using the built-in Testimonials post type.
 
-= Button Widget = 
+= Testimonials =
 
-Button Widget has three predefined styles (flat, rounded, wire) rendered via LESS stylesheets in `widgets/rawb-button/styles/`. Primary CSS uses Tailwind CSS 4 via PostCSS.
-
-= Image Carousel Widget =
-
-The Image Carousel Widget lets you create a slideshow of images using the [Swiper](https://swiperjs.com/) library.
-
-= Testimonial Widget = 
-
-The Testimonial Widget lets you create a slideshow of testimonials using the [Swiper](https://swiperjs.com/) library. You will need to create a custom post type named 'Testimonial' to be able to use this.
-
-= Headline Widget = 
-
-The widget lets you have a headline together with a subheadline.
-
-== TODO ==
-
-* In-depth documentation.
-* More widgets
+The plugin registers a `testimonial` post type. Add entries under **Testimonials > Add New** in the WordPress admin, then place the Testimonial widget.
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/ra-widgets-bundle` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through 'Plugins' screen in WordPress.
+1. Install and activate the [SiteOrigin Widgets Bundle](https://wordpress.org/plugins/so-widgets-bundle/) plugin.
+2. Install RA Widgets Bundle through **Plugins > Add New**, or upload the plugin ZIP through **Plugins > Add New > Upload Plugin**.
+3. Activate RA Widgets Bundle through the **Plugins** screen.
+4. Add widgets through **Appearance > Widgets**, the block editor, or the SiteOrigin Page Builder.
 
 == Frequently Asked Questions ==
 
 = Do I need to install SiteOrigin Widgets Bundle for this to work? =
 
-Yes, You won't be able to use the plugin if you've not installed and activated SiteOrigin Widgets Bundle.
+Yes. RA Widgets Bundle extends the SiteOrigin Widgets API and does nothing on its own.
 
 = What do you mean by "Developer-friendly"? =
 
-The plugin comes with minimal set of styles and is targeted to theme developers for them to customize and have their own set of styles.
+The plugin ships a minimal set of styles aimed at theme developers, who can restyle the widgets or replace their templates.
 
 = Does this plugin include a CSS framework? =
 
-The plugin uses Tailwind CSS 4 for its base styles. Theme developers can override or extend styles using the widget template system.
+Base styles are built with Tailwind CSS 4 through PostCSS. Themes can override or extend them through the widget template system.
 
-== Development ==
+= Can I use my own widget templates? =
 
-This plugin uses modern web development tools. For developers:
+Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigin Widgets Bundle lets themes override those templates. See the [SiteOrigin Widgets Bundle documentation](https://siteorigin.com/docs/widgets-bundle/) for the template override locations.
 
-### Build Tools
+== Other Notes ==
 
-1. `npm install` - Install dependencies
-2. `npm run build` - esbuild (JS) + PostCSS/Tailwind CSS 4 (CSS)
-3. `npm run dev` - Watch mode for development
-4. `npm run translate` - Generate languages/ra-widgets-bundle.pot for translations
+= Development =
 
-### Build Artifacts
+The plugin is built with Node.js:
 
-The following files are generated during the build process and should be committed:
+1. `npm install` - install dependencies.
+2. `npm run build` - build JavaScript with esbuild and CSS with PostCSS and Tailwind CSS 4.
+3. `npm run dev` - rebuild JavaScript on change.
+4. `npm run translate` - regenerate `languages/ra-widgets-bundle.pot`.
 
-- `public/css/widget.css` - Tailwind CSS 4 styles via PostCSS (processed in-place)
-- `public/css/swiper.css` - Swiper styles from node_modules
-- `public/js/widget.min.js` - Minified widget JavaScript from `public/js/sources/widget.js`
-- `public/js/swiper.min.js` - Minified Swiper JavaScript (MIT License)
-- `languages/ra-widgets-bundle.pot` - Translation template
+Built assets are committed to the repository: `public/css/widget.css`, `public/css/swiper.css`, and `public/js/widget.min.js`.
 
-### Key Directories
+= Credits =
 
-- `widgets/` - All widget definitions
-  - Each widget in `widgets/{slug}/` with matching PHP filename (e.g., `rawb-button/rawb-button.php`)
-  - `widgets/rawb-button/styles/` includes three LESS styles: `default.less`, `flat.less`, `wire.less`
-- `lib/misc.php` - Helper functions (like `rawb_thumb_sizes()`)
-- `public/css/widget.css` - Main CSS source file (Tailwind CSS 4, PostCSS in-place)
-- `public/js/sources/widget.js` - Main JS source file (esbuild)
+* [Swiper](https://swiperjs.com/) - MIT License.
+* [Tailwind CSS](https://tailwindcss.com/) - MIT License.
 
-### Source Locations
-
-- **Swiper**: https://swiperjs.com/ (MIT License, minified in `public/js/swiper.min.js`)
-- **Tailwind CSS**: https://tailwindcss.com/ (processed via PostCSS in `public/css/widget.css`)
-
-### Getting Started
-
-1. Install dependencies: `npm install`
-2. Build the plugin: `npm run build`
-3. Activate the plugin in WordPress
-
-== Screenshots ==
-
-1. Button and CTA Widget inside SiteOrigin Widgets screen.
-2. Headline, Image, Image Carousel Widget inside SiteOrigin Widgets screen.
-3. Testimonial Widget inside SiteOrigin Widgets screen.
+Source code is available at [github.com/webdevsuperfast/ra-widgets-bundle](https://github.com/webdevsuperfast/ra-widgets-bundle).
 
 == Changelog ==
-= 1.0.3 = 
-* Removed popup content widget files, removed unneeded files, removed screenshots
+
+= 1.0.3 =
+* Removed the popup content widget.
+* Removed unused files and bundled screenshots.
 
 = 1.0.2 =
-* Removed popup content widget
-* Removed magnific popup script
-* Moved widget form fields to constructors
-* Updated translation
-* Added default owl carousel theme
+* Removed popup content widget.
+* Removed magnific popup script.
+* Moved widget form fields to constructors.
+* Updated translation.
+* Added default owl carousel theme.
 
 = 1.0.1 =
-* Fix issue with Chrome
-* Migrate package manager to Yarn
+* Fixed an issue with Chrome.
+* Migrated the package manager to Yarn.
 
 = 1.0 =
-* First release
+* First release.
 
 == Upgrade Notice ==
 
 = 1.0.3 =
-Removed popup content widget files, removed unneeded files, removed screenshots
-
-= 1.0.2 =
-Removed popup content widget
-Removed magnific script
-Moved widget form fields to constructors
-Updated translation
-Added default owl carousel theme
-
-= 1.0.1 =
-Fix issue with Chrome
-Migrate package manager to Yarn
-
-= 1.0 =
-First release
+Removed the popup content widget and unused files.
