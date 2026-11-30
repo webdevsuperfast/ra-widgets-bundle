@@ -9,69 +9,69 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$widget_id = isset( $args['widget_id'] ) ? $args['widget_id'] : '';
-$widget_id = preg_replace( '/[^0-9]/', '', $widget_id );
+$rawb_widget_id = isset( $args['widget_id'] ) ? $args['widget_id'] : '';
+$rawb_widget_id = preg_replace( '/[^0-9]/', '', $rawb_widget_id );
 
-$classes = array();
-$classes[] = 'rawb-testimonial';
-$classes[] = 'swiper';
+$rawb_classes   = array();
+$rawb_classes[] = 'rawb-testimonial';
+$rawb_classes[] = 'swiper';
 
 if ( ! empty( $class ) ) {
-	$classes[] = sanitize_html_class( $class );
+	$rawb_classes[] = sanitize_html_class( $class );
 }
 
-$attributes = array(
-	'class'         => esc_attr( implode( ' ', $classes ) ),
-	'id'            => 'testimonial-' . (int) $widget_id,
-	'data-instance' => (int) $widget_id,
+$rawb_attributes = array(
+	'class'         => esc_attr( implode( ' ', $rawb_classes ) ),
+	'id'            => 'testimonial-' . (int) $rawb_widget_id,
+	'data-instance' => (int) $rawb_widget_id,
 );
 
-$testimonial_id = 'testimonial-' . (int) $widget_id;
+$rawb_testimonial_id = 'testimonial-' . (int) $rawb_widget_id;
 
-$vars = array(
-	'id'              => $testimonial_id,
-	'items'           => $slides,
-	'margin'          => $margin,
-	'duration'        => $duration,
-	'autoplayspeed'   => $speed,
-	'autoplay'        => $autoplay ? 'true' : 'false',
-	'navigation'      => $navigation ? 'true' : 'false',
-	'pagination'      => $pagination ? 'true' : 'false',
-	'autowidth'       => false,
-	'lazyload'        => $lazyload ? 'true' : 'false',
-	'center'          => $center ? 'true' : 'false',
-	'mergefit'        => false,
-	'loop'            => $loop ? 'true' : 'false',
-	'slidesMobile'    => $slides_mobile,
-	'slidesTablet'    => $slides_tablet,
+$rawb_vars = array(
+	'id'            => $rawb_testimonial_id,
+	'items'         => $slides,
+	'margin'        => $margin,
+	'duration'      => $duration,
+	'autoplayspeed' => $speed,
+	'autoplay'      => $autoplay ? 'true' : 'false',
+	'navigation'    => $navigation ? 'true' : 'false',
+	'pagination'    => $pagination ? 'true' : 'false',
+	'autowidth'     => false,
+	'lazyload'      => $lazyload ? 'true' : 'false',
+	'center'        => $center ? 'true' : 'false',
+	'mergefit'      => false,
+	'loop'          => $loop ? 'true' : 'false',
+	'slidesMobile'  => $slides_mobile,
+	'slidesTablet'  => $slides_tablet,
 );
 
-$post_args = array(
+$rawb_post_args = array(
 	'post_type'      => 'testimonial',
 	'posts_per_page' => $numpost,
 	'order'          => in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC',
 	'orderby'        => $orderby,
 );
 
-$loop_query = new WP_Query( $post_args );
+$rawb_loop_query = new WP_Query( $rawb_post_args );
 ?>
 
-<?php if ( $loop_query->have_posts() ) : ?>
+<?php if ( $rawb_loop_query->have_posts() ) : ?>
 	<?php
-	wp_localize_script( 'rawb-widgets-js', 'testimonial' . (int) $widget_id, $vars );
+	wp_localize_script( 'rawb-widgets-js', 'testimonial' . (int) $rawb_widget_id, $rawb_vars );
 	?>
 
 	<div
 	<?php
-	foreach ( $attributes as $name => $value ) {
-		printf( '%s="%s" ', esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $name ) ), esc_attr( $value ) );
+	foreach ( $rawb_attributes as $rawb_name => $rawb_value ) {
+		printf( '%s="%s" ', esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $rawb_name ) ), esc_attr( $rawb_value ) );
 	}
 	?>
 	>
 	<div class="swiper-wrapper">
 	<?php
-	while ( $loop_query->have_posts() ) :
-		$loop_query->the_post();
+	while ( $rawb_loop_query->have_posts() ) :
+		$rawb_loop_query->the_post();
 		?>
 		<div class="swiper-slide">
 			<div class="testimonial-wrapper">

@@ -19,11 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php } ?>
 		<div class="cta-text">
 			<?php
-			$widget_title = isset( $title ) ? $title : '';
+			$rawb_widget_title = isset( $title ) ? $title : '';
 			unset( $title );
 
-			if ( $widget_title ) {
-				echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $widget_title ) ) . wp_kses_post( $args['after_title'] );
+			if ( $rawb_widget_title ) {
+				echo wp_kses_post( $args['before_title'] ) . esc_html( apply_filters( 'widget_title', $rawb_widget_title ) ) . wp_kses_post( $args['after_title'] );
 			}
 			?>
 			

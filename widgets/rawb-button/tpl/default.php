@@ -9,96 +9,96 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$classes = array();
-$classes[] = 'btn';
-$classes[] = 'btn-' . sanitize_html_class( $design );
-$classes[] = 'icon-' . sanitize_html_class( $icon_position );
+$rawb_classes   = array();
+$rawb_classes[] = 'btn';
+$rawb_classes[] = 'btn-' . sanitize_html_class( $design );
+$rawb_classes[] = 'icon-' . sanitize_html_class( $icon_position );
 
-$classes[] = $class ? sanitize_html_class( $class ) : '';
+$rawb_classes[] = $class ? sanitize_html_class( $class ) : '';
 
-$widget_id = $args['widget_id'];
-$widget_id = preg_replace( '/[^0-9]/', '', $widget_id );
+$rawb_widget_id = isset( $args['widget_id'] ) ? $args['widget_id'] : '';
+$rawb_widget_id = preg_replace( '/[^0-9]/', '', $rawb_widget_id );
 
-$attributes = array();
+$rawb_attributes = array();
 
-$attributes['class'] = esc_attr( implode( ' ', $classes ) );
-$attributes['target'] = esc_attr( $target );
-$attributes['href'] = ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $url ) : esc_url( $url ) );
-$attributes['id'] = 'btn-' . (int) $widget_id;
-$attributes['data-instance'] = (int) $widget_id;
+$rawb_attributes['class']         = esc_attr( implode( ' ', $rawb_classes ) );
+$rawb_attributes['target']        = esc_attr( $target );
+$rawb_attributes['href']          = ( function_exists( 'sow_esc_url' ) ? sow_esc_url( $url ) : esc_url( $url ) );
+$rawb_attributes['id']            = 'btn-' . (int) $rawb_widget_id;
+$rawb_attributes['data-instance'] = (int) $rawb_widget_id;
 
 if ( '_blank' === $target ) {
-	$attributes['rel'] = 'noopener noreferrer';
+	$rawb_attributes['rel'] = 'noopener noreferrer';
 }
 
-	if ( is_array( $attrs ) && ! is_wp_error( $attrs ) ) {
-		$allowed_attr_prefixes = array( 'data-', 'aria-' );
-		$allowed_attrs         = array( 'rel', 'title' );
+if ( is_array( $attrs ) && ! is_wp_error( $attrs ) ) {
+	$rawb_allowed_attr_prefixes = array( 'data-', 'aria-' );
+	$rawb_allowed_attrs         = array( 'rel', 'title' );
 
-		foreach ( $attrs as $attr ) {
-			$att = isset( $attr['attribute'] ) ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $attr['attribute'] ) : '';
-			$val = isset( $attr['value'] ) ? $attr['value'] : '';
+	foreach ( $attrs as $rawb_attr ) {
+		$rawb_att = isset( $rawb_attr['attribute'] ) ? preg_replace( '/[^a-zA-Z0-9_-]/', '', $rawb_attr['attribute'] ) : '';
+		$rawb_val = isset( $rawb_attr['value'] ) ? $rawb_attr['value'] : '';
 
-			if ( ! $att ) {
-				continue;
-			}
+		if ( ! $rawb_att ) {
+			continue;
+		}
 
-			$allowed = false;
-			if ( in_array( $att, $allowed_attrs, true ) ) {
-				$allowed = true;
-			}
-			foreach ( $allowed_attr_prefixes as $prefix ) {
-				if ( strpos( $att, $prefix ) === 0 ) {
-					$allowed = true;
-					break;
-				}
-			}
-
-			if ( $allowed ) {
-				$attributes[ $att ] = $val;
+		$rawb_allowed = false;
+		if ( in_array( $rawb_att, $rawb_allowed_attrs, true ) ) {
+			$rawb_allowed = true;
+		}
+		foreach ( $rawb_allowed_attr_prefixes as $rawb_prefix ) {
+			if ( strpos( $rawb_att, $rawb_prefix ) === 0 ) {
+				$rawb_allowed = true;
+				break;
 			}
 		}
+
+		if ( $rawb_allowed ) {
+			$rawb_attributes[ $rawb_att ] = $rawb_val;
+		}
 	}
+}
 ?>
 
 <a 
 <?php
-foreach ( $attributes as $name => $value ) {
-	printf( '%s="%s" ', esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $name ) ), esc_attr( $value ) );
+foreach ( $rawb_attributes as $rawb_name => $rawb_value ) {
+	printf( '%s="%s" ', esc_attr( preg_replace( '/[^a-zA-Z0-9_-]/', '', $rawb_name ) ), esc_attr( $rawb_value ) );
 }
 ?>
 >
 	<span class="button-wrap">
 			<?php
-			$widget_title = isset( $title ) ? $title : '';
+			$rawb_widget_title = isset( $title ) ? $title : '';
 			unset( $title );
 
 			if ( ! empty( $icon ) ) {
-				$icon_styles = array();
+				$rawb_icon_styles = array();
 				if ( ! empty( $icon_size ) ) {
-					$icon_styles[] = 'font-size:' . intval( $icon_size ) . 'px';
+					$rawb_icon_styles[] = 'font-size:' . intval( $icon_size ) . 'px';
 				}
 				if ( ! empty( $icon_color ) ) {
-					$icon_styles[] = 'color:' . esc_attr( $icon_color );
+					$rawb_icon_styles[] = 'color:' . esc_attr( $icon_color );
 				}
 
-				$icon = siteorigin_widget_get_icon( $icon, $icon_styles );
-				$icon = wp_kses_post( $icon );
+				$rawb_icon = siteorigin_widget_get_icon( $icon, $rawb_icon_styles );
+				$rawb_icon = wp_kses_post( $rawb_icon );
 			} else {
-				$icon = '';
+				$rawb_icon = '';
 			}
 			?>
 			<?php
 			switch ( $icon_position ) {
 				case 'right':
-					echo esc_html( $widget_title ) . wp_kses_post( $icon );
+					echo esc_html( $rawb_widget_title ) . wp_kses_post( $rawb_icon );
 					break;
 				case 'center':
-					echo wp_kses_post( $icon ) . esc_html( $widget_title );
+					echo wp_kses_post( $rawb_icon ) . esc_html( $rawb_widget_title );
 					break;
 				case 'left':
 				default:
-					echo wp_kses_post( $icon ) . esc_html( $widget_title );
+					echo wp_kses_post( $rawb_icon ) . esc_html( $rawb_widget_title );
 					break;
 			}
 			?>
