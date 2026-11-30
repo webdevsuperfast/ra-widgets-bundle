@@ -1,0 +1,16 @@
+# Development-only files and directories that are not part of the released plugin.
+.agents/
+.claude/
+.gitignore
+.pcpignore
+.phpactor.json
+AGENTS.md
+composer.json
+composer.lock
+node_modules/
+package.json
+package-lock.json
+phpcs.xml
+scripts/
+skills-lock.json
+vendor/
