@@ -1,0 +1,185 @@
+name: Deploy
+
+on:
+  pull_request:
+    branches:
+      - "master"
+  push:
+    branches:
+      - "master"
+    tags:
+      - "*"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: PHPCS Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, openssl, json, dom, curl
+          tools: composer
+
+      - name: Install Dependencies
+        run: composer install --no-interaction --no-progress
+
+      # Warnings are not gated: the widget form schemas use compact arrow
+      # alignment. Errors (security, escaping, structure) still fail the job.
+      # Explicit paths avoid PHPCS scanning the bundled public/js output.
+      - name: Run PHPCS
+        run: vendor/bin/phpcs --standard=phpcs.xml --warning-severity=0 widgets lib ra-widgets-bundle.php uninstall.php
+
+  build:
+    name: Build
+    needs: lint
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Assets
+        run: npm run build
+
+      - name: Verify version consistency
+        run: |
+          PLUGIN_VERSION=$(grep -oP "define\(\s*['\"]RAWB_VERSION['\"]\s*,\s*['\"]\K[0-9]+\.[0-9]+(\.[0-9]+)?" ra-widgets-bundle.php || true)
+          HEADER_VERSION=$(grep -oP "^\s*\*\s*Version:\s*\K[0-9]+\.[0-9]+(\.[0-9]+)?" ra-widgets-bundle.php || true)
+          STABLE_TAG=$(grep -oP "^\s*Stable tag:\s*\K[0-9]+\.[0-9]+(\.[0-9]+)?" readme.txt || true)
+          TAG_VERSION="${GITHUB_REF#refs/tags/}"
+          TAG_VERSION="${TAG_VERSION#v}"
+
+          if [ -z "${PLUGIN_VERSION}" ]; then
+            echo "::error::Could not read RAWB_VERSION from ra-widgets-bundle.php"
+            exit 1
+          fi
+
+          if [ "${TAG_VERSION}" != "${PLUGIN_VERSION}" ]; then
+            echo "::error::Version mismatch! Tag: ${GITHUB_REF#refs/tags/}, Plugin: ${PLUGIN_VERSION} (tag must be X.Y.Z or vX.Y.Z)"
+            exit 1
+          fi
+
+          if [ -z "${STABLE_TAG}" ]; then
+            echo "::error::Could not read Stable tag from readme.txt"
+            exit 1
+          fi
+
+          if [ "${STABLE_TAG}" != "${PLUGIN_VERSION}" ]; then
+            echo "::error::Version mismatch! Stable tag: ${STABLE_TAG}, Plugin: ${PLUGIN_VERSION}"
+            exit 1
+          fi
+
+          if [ -n "${HEADER_VERSION}" ] && [ "${HEADER_VERSION}" != "${PLUGIN_VERSION}" ]; then
+            echo "::error::Version mismatch! Plugin header: ${HEADER_VERSION}, RAWB_VERSION: ${PLUGIN_VERSION}"
+            exit 1
+          fi
+
+          echo "Version check passed: ${PLUGIN_VERSION}"
+
+      - name: Create Archive
+        run: |
+          mkdir -p "dist/ra-widgets-bundle"
+          rsync -a \
+            --exclude=.git/ \
+            --exclude=.github/ \
+            --exclude=.wordpress-org/ \
+            --exclude=.agents/ \
+            --exclude=.claude/ \
+            --exclude=.gitignore \
+            --exclude=.distignore \
+            --exclude=.pcpignore \
+            --exclude=.phpactor.json \
+            --exclude=.editorconfig \
+            --exclude='*.md' \
+            --exclude=phpcs.xml \
+            --exclude=composer.json \
+            --exclude=composer.lock \
+            --exclude=composer.phar \
+            --exclude=package.json \
+            --exclude=package-lock.json \
+            --exclude=skills-lock.json \
+            --exclude=scripts/ \
+            --exclude=node_modules/ \
+            --exclude=vendor/ \
+            --exclude=dist/ \
+            ./ "dist/ra-widgets-bundle/"
+          ( cd dist && zip -r -X ../ra-widgets-bundle.zip ra-widgets-bundle )
+
+      - name: Verify Archive Layout
+        run: |
+          # WordPress uses the single top-level directory as the installed plugin
+          # folder. A flat archive makes WP fall back to the basename of its unpack
+          # working directory (WP_Upgrader::get_working_dir_name()), which appends
+          # a random 16 character suffix, e.g. ra-widgets-bundle-U6zY9I0dwhTR7UWr.
+          TOP_LEVEL=$(unzip -Z1 ra-widgets-bundle.zip | cut -d/ -f1 | sort -u)
+
+          if [ "${TOP_LEVEL}" != "ra-widgets-bundle" ]; then
+            echo "::error::Archive must contain exactly one top-level directory named ra-widgets-bundle (found: ${TOP_LEVEL})"
+            exit 1
+          fi
+
+          if ! unzip -Z1 ra-widgets-bundle.zip | grep -qx 'ra-widgets-bundle/ra-widgets-bundle.php'; then
+            echo "::error::Archive is missing ra-widgets-bundle/ra-widgets-bundle.php"
+            exit 1
+          fi
+
+          echo "Archive layout verified"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ra-widgets-bundle-zip
+          path: ra-widgets-bundle.zip
+
+  wordpress_org:
+    name: Deploy to WordPress.org
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Deploy plugin
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: ra-widgets-bundle
+
+  release:
+    name: Create Release
+    needs: [build, wordpress_org]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: ra-widgets-bundle-zip
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ra-widgets-bundle.zip

@@ -1,0 +1,22 @@
+# Development-only files excluded from the WordPress.org SVN deployment.
+# Mirrors the archive excludes in .github/workflows/deploy.yml.
+.agents/
+.claude/
+.github/
+.gitignore
+.distignore
+.pcpignore
+.phpactor.json
+.editorconfig
+AGENTS.md
+README.md
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml
+scripts/
+skills-lock.json
+node_modules/
+vendor/
+dist/
