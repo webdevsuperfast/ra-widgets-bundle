@@ -3,9 +3,9 @@ Contributors: FrodoBean
 Donate link: https://paypal.me/webdevsuperfast
 Tags: siteorigin, siteorigin-widgets, widgets, page-builder, testimonials
 Requires at least: 4.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,11 +28,13 @@ RA Widgets Bundle adds six widgets to the [SiteOrigin Widgets Bundle](https://wo
 * **Headline** - headline with an optional subheadline.
 * **Image** - image with optional link, caption, and alignment controls.
 * **Image Carousel** - image slideshow powered by [Swiper](https://swiperjs.com/).
-* **Testimonial** - testimonial slideshow powered by [Swiper](https://swiperjs.com/), using the built-in Testimonials post type.
+* **Testimonial** - testimonial slideshow powered by [Swiper](https://swiperjs.com/), using the built-in `rawb-testimonial` post type.
 
 = Testimonials =
 
-The plugin registers a `testimonial` post type. Add entries under **Testimonials > Add New** in the WordPress admin, then place the Testimonial widget.
+The plugin registers `rawb-testimonial`. Add entries under **Testimonials > Add New** in the WordPress admin, then place the Testimonial widget. The widget's **Post type** setting can also display entries from a post type registered by another plugin.
+
+Upgrading from 2.0? Sites with entries in the old `testimonial` post type get an admin notice offering a one-click copy into `rawb-testimonial`. Copying leaves originals and comments untouched.
 
 == Installation ==
 
@@ -77,6 +79,12 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 
 == Changelog ==
 
+= 2.1 =
+* Renamed the testimonial post type to `rawb-testimonial` to avoid collisions with other plugins.
+* Added an admin notice that copies legacy `testimonial` entries on request; originals stay untouched.
+* Added a **Post type** setting to the Testimonial widget, defaulting to `rawb-testimonial`.
+* Flush rewrite rules once on activation or upgrade.
+
 = 2.0 =
 * Replaced Owl Carousel with Swiper in the Image Carousel and Testimonial widgets.
 * Rebuilt the frontend styles and scripts with Tailwind CSS 4, esbuild, and PostCSS.
@@ -106,6 +114,9 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 * First release.
 
 == Upgrade Notice ==
+
+= 2.1 =
+Post type renamed to `rawb-testimonial`. Existing `testimonial` entries get an opt-in copy tool in the admin.
 
 = 2.0 =
 Major release. Image Carousel and Testimonial now use Swiper, the testimonial post type is registered by the plugin, and widget markup changed. Review any custom widget templates before upgrading.

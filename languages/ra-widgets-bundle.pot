@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30 17:33+0000\n"
+"POT-Creation-Date: 2026-12-01 22:53+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -14,19 +14,49 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: ../lib/migration.php:56
+msgid "Another plugin registers the testimonial post type. No entries were copied."
+msgstr ""
+
+#. translators: %d: number of copied testimonials
+#: ../lib/migration.php:68
+msgid "Copied %d testimonial."
+msgid_plural "Copied %d testimonials."
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../lib/migration.php:72
+msgid "Original entries and comments were left untouched."
+msgstr ""
+
+#. translators: %d: number of legacy testimonials found
+#: ../lib/migration.php:89
+msgid "RA Widgets Bundle now uses the rawb-testimonial post type. %d old testimonial entry was found."
+msgid_plural "RA Widgets Bundle now uses the rawb-testimonial post type. %d old testimonial entries were found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../lib/migration.php:93
+msgid "Copy entries now"
+msgstr ""
+
+#: ../lib/migration.php:103
+msgid "Sorry, you are not allowed to copy testimonials."
+msgstr ""
+
 #: ../lib/misc.php:21
 msgid "Full"
 msgstr ""
 
-#: ../ra-widgets-bundle.php:47, ../ra-widgets-bundle.php:133
+#: ../ra-widgets-bundle.php:52, ../ra-widgets-bundle.php:160
 msgid "RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active."
 msgstr ""
 
-#: ../ra-widgets-bundle.php:102
+#: ../ra-widgets-bundle.php:112, ../widgets/rawb-testimonial/rawb-testimonial.php:21
 msgid "Testimonials"
 msgstr ""
 
-#: ../ra-widgets-bundle.php:103
+#: ../ra-widgets-bundle.php:113
 msgid "Testimonial"
 msgstr ""
 
@@ -186,7 +216,7 @@ msgstr ""
 msgid "A simple CTA widget."
 msgstr ""
 
-#: ../widgets/rawb-cta/rawb-cta.php:34, ../widgets/rawb-headline/rawb-headline.php:34, ../widgets/rawb-testimonial/rawb-testimonial.php:107
+#: ../widgets/rawb-cta/rawb-cta.php:34, ../widgets/rawb-headline/rawb-headline.php:34, ../widgets/rawb-testimonial/rawb-testimonial.php:136
 msgid "Title"
 msgstr ""
 
@@ -234,7 +264,7 @@ msgstr ""
 msgid "Tag"
 msgstr ""
 
-#: ../widgets/rawb-headline/rawb-headline.php:55, ../widgets/rawb-image/rawb-image.php:72, ../widgets/rawb-image-carousel/rawb-image-carousel.php:119, ../widgets/rawb-testimonial/rawb-testimonial.php:125
+#: ../widgets/rawb-headline/rawb-headline.php:55, ../widgets/rawb-image/rawb-image.php:72, ../widgets/rawb-image-carousel/rawb-image-carousel.php:119, ../widgets/rawb-testimonial/rawb-testimonial.php:154
 msgid "Class"
 msgstr ""
 
@@ -298,90 +328,94 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:53, ../widgets/rawb-testimonial/rawb-testimonial.php:49
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:53, ../widgets/rawb-testimonial/rawb-testimonial.php:72
 msgid "Autoplay"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:58, ../widgets/rawb-testimonial/rawb-testimonial.php:120
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:58, ../widgets/rawb-testimonial/rawb-testimonial.php:149
 msgid "Autoplay speed"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:63, ../widgets/rawb-testimonial/rawb-testimonial.php:34
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:63, ../widgets/rawb-testimonial/rawb-testimonial.php:57
 msgid "Slides per view"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:68, ../widgets/rawb-testimonial/rawb-testimonial.php:39
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:68, ../widgets/rawb-testimonial/rawb-testimonial.php:62
 msgid "Navigation arrows"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:73, ../widgets/rawb-testimonial/rawb-testimonial.php:44
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:73, ../widgets/rawb-testimonial/rawb-testimonial.php:67
 msgid "Pagination dots"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:78, ../widgets/rawb-testimonial/rawb-testimonial.php:54
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:78, ../widgets/rawb-testimonial/rawb-testimonial.php:77
 msgid "Loop"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:83, ../widgets/rawb-testimonial/rawb-testimonial.php:59
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:83, ../widgets/rawb-testimonial/rawb-testimonial.php:82
 msgid "Lazy load images"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:88, ../widgets/rawb-testimonial/rawb-testimonial.php:64
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:88, ../widgets/rawb-testimonial/rawb-testimonial.php:87
 msgid "Center slides"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:93, ../widgets/rawb-testimonial/rawb-testimonial.php:69
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:93, ../widgets/rawb-testimonial/rawb-testimonial.php:92
 msgid "Slide margin"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:98, ../widgets/rawb-testimonial/rawb-testimonial.php:74
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:98, ../widgets/rawb-testimonial/rawb-testimonial.php:97
 msgid "Transition speed"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:103, ../widgets/rawb-testimonial/rawb-testimonial.php:79
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:103, ../widgets/rawb-testimonial/rawb-testimonial.php:102
 msgid "Slides mobile"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:108, ../widgets/rawb-testimonial/rawb-testimonial.php:84
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:108, ../widgets/rawb-testimonial/rawb-testimonial.php:107
 msgid "Slides tablet"
 msgstr ""
 
-#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:113, ../widgets/rawb-testimonial/rawb-testimonial.php:114
+#: ../widgets/rawb-image-carousel/rawb-image-carousel.php:113, ../widgets/rawb-testimonial/rawb-testimonial.php:143
 msgid "Image size"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:26
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:49
 msgid "RA Testimonial"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:28
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:51
 msgid "Testimonial widget"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:89
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:112
+msgid "Post type"
+msgstr ""
+
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:118
 msgid "Number of testimonials"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:94
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:123
 msgid "Order"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:103
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:132
 msgid "Order by"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:106
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:135
 msgid "Date"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:108
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:137
 msgid "Random"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/rawb-testimonial.php:109
+#: ../widgets/rawb-testimonial/rawb-testimonial.php:138
 msgid "Modified"
 msgstr ""
 
-#: ../widgets/rawb-testimonial/tpl/default.php:110
+#: ../widgets/rawb-testimonial/tpl/default.php:116
 msgid "No testimonials found."
 msgstr ""

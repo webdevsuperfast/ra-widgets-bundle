@@ -10,7 +10,7 @@
  * Plugin Name: RA Widgets Bundle
  * Plugin URI: https://github.com/webdevsuperfast/ra-widgets-bundle
  * Description: A collection of widgets for WordPress built using the SiteOrigin Widgets API.
- * Version:    2.0
+ * Version:    2.1
  * Requires at least: 4.7
  * Requires PHP: 7.4
  * Author:     Rotsen Mark Acob
@@ -33,9 +33,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RAWB_VERSION', '2.0' );
+define( 'RAWB_VERSION', '2.1' );
+define( 'RAWB_TESTIMONIAL_POST_TYPE', 'rawb-testimonial' );
 
 require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
+
+if ( is_admin() ) {
+	require_once plugin_dir_path( __FILE__ ) . 'lib/migration.php';
+}
 
 /**
  * Activation hook.
@@ -47,6 +52,10 @@ function rawb_activate() {
 			esc_html__( 'RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active.', 'ra-widgets-bundle' )
 		);
 	}
+
+	rawb_register_testimonial_cpt();
+	flush_rewrite_rules();
+	update_option( 'rawb_version', RAWB_VERSION );
 }
 register_activation_hook( __FILE__, 'rawb_activate' );
 
@@ -89,14 +98,15 @@ add_filter(
 );
 
 /**
- * Register testimonial CPT if not already registered.
+ * Register namespaced testimonial CPT if not already registered.
  */
 function rawb_register_testimonial_cpt() {
-	if ( post_type_exists( 'testimonial' ) ) {
+	if ( post_type_exists( RAWB_TESTIMONIAL_POST_TYPE ) ) {
 		return;
 	}
+
 	register_post_type(
-		'testimonial',
+		RAWB_TESTIMONIAL_POST_TYPE,
 		array(
 			'labels'       => array(
 				'name'          => __( 'Testimonials', 'ra-widgets-bundle' ),
@@ -106,10 +116,27 @@ function rawb_register_testimonial_cpt() {
 			'has_archive'  => false,
 			'supports'     => array( 'title', 'editor', 'thumbnail' ),
 			'show_in_rest' => true,
+			'rewrite'      => array( 'slug' => 'rawb-testimonials' ),
 		)
 	);
 }
 add_action( 'init', 'rawb_register_testimonial_cpt' );
+
+/**
+ * Flush rewrite rules once after plugin upgrade.
+ */
+function rawb_maybe_upgrade() {
+	$version = (string) get_option( 'rawb_version', '' );
+
+	if ( version_compare( $version, RAWB_VERSION, '>=' ) ) {
+		return;
+	}
+
+	rawb_register_testimonial_cpt();
+	flush_rewrite_rules();
+	update_option( 'rawb_version', RAWB_VERSION );
+}
+add_action( 'admin_init', 'rawb_maybe_upgrade' );
 
 /**
  * Bootstrap on plugins_loaded to ensure SiteOrigin is available.

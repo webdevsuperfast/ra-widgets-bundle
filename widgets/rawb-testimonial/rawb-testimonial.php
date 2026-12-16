@@ -12,6 +12,29 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Build post type options for the Testimonial widget.
+ *
+ * @return array
+ */
+function rawb_testimonial_post_type_options() {
+	$options = array(
+		RAWB_TESTIMONIAL_POST_TYPE => __( 'Testimonials', 'ra-widgets-bundle' ),
+	);
+
+	$post_types = get_post_types( array( 'public' => true ), 'objects' );
+
+	foreach ( $post_types as $post_type ) {
+		if ( in_array( $post_type->name, array( 'attachment', 'revision', 'nav_menu_item' ), true ) ) {
+			continue;
+		}
+
+		$options[ $post_type->name ] = $post_type->labels->singular_name;
+	}
+
+	return $options;
+}
+
+/**
  * Class RAWB_Testimonial_Widget
  *
  * @package RA_Widgets_Bundle
@@ -84,6 +107,12 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 					'label'   => __( 'Slides tablet', 'ra-widgets-bundle' ),
 					'default' => 1,
 				),
+				'post_type' => array(
+					'type'    => 'select',
+					'label'   => __( 'Post type', 'ra-widgets-bundle' ),
+					'default' => RAWB_TESTIMONIAL_POST_TYPE,
+					'options' => rawb_testimonial_post_type_options(),
+				),
 				'numpost' => array(
 					'type'    => 'number',
 					'label'   => __( 'Number of testimonials', 'ra-widgets-bundle' ),
@@ -130,6 +159,20 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 	}
 
 	/**
+	 * Fill legacy widget instances with the current post type default.
+	 *
+	 * @param array $instance Widget instance.
+	 * @return array
+	 */
+	public function modify_instance( $instance ) {
+		if ( empty( $instance['post_type'] ) ) {
+			$instance['post_type'] = RAWB_TESTIMONIAL_POST_TYPE;
+		}
+
+		return $instance;
+	}
+
+	/**
 	 * Initialize widget: enqueue assets.
 	 */
 	public function initialize() {
@@ -146,6 +189,13 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 	 * @return array
 	 */
 	public function get_template_variables( $instance, $args ) {
+
+		$post_type = isset( $instance['post_type'] ) && is_string( $instance['post_type'] ) ? $instance['post_type'] : RAWB_TESTIMONIAL_POST_TYPE;
+
+		if ( ! array_key_exists( $post_type, rawb_testimonial_post_type_options() ) ) {
+			$post_type = RAWB_TESTIMONIAL_POST_TYPE;
+		}
+
 		return array(
 			'slides'         => isset( $instance['slides'] ) ? (int) $instance['slides'] : 1,
 			'navigation'     => isset( $instance['navigation'] ) ? (bool) $instance['navigation'] : false,
@@ -158,6 +208,7 @@ class RAWB_Testimonial_Widget extends SiteOrigin_Widget {
 			'duration'       => isset( $instance['duration'] ) ? (int) $instance['duration'] : 250,
 			'slides_mobile'  => isset( $instance['slides_mobile'] ) ? (int) $instance['slides_mobile'] : 1,
 			'slides_tablet'  => isset( $instance['slides_tablet'] ) ? (int) $instance['slides_tablet'] : 1,
+			'post_type'      => $post_type,
 			'numpost'        => isset( $instance['numpost'] ) ? (int) $instance['numpost'] : 5,
 			'order'          => isset( $instance['order'] ) ? $instance['order'] : 'DESC',
 			'orderby'        => isset( $instance['orderby'] ) ? $instance['orderby'] : 'date',

@@ -1,6 +1,8 @@
 # Development-only files and directories that are not part of the released plugin.
 .agents/
 .claude/
+.distignore
+.github/
 .gitignore
 .pcpignore
 .phpactor.json

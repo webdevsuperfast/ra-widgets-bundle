@@ -46,8 +46,14 @@ $rawb_vars = array(
 	'slidesTablet'  => $slides_tablet,
 );
 
+$rawb_post_type = isset( $post_type ) && is_string( $post_type ) ? sanitize_key( $post_type ) : RAWB_TESTIMONIAL_POST_TYPE;
+
+if ( ! post_type_exists( $rawb_post_type ) ) {
+	$rawb_post_type = RAWB_TESTIMONIAL_POST_TYPE;
+}
+
 $rawb_post_args = array(
-	'post_type'      => 'testimonial',
+	'post_type'      => $rawb_post_type,
 	'posts_per_page' => $numpost,
 	'order'          => in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC',
 	'orderby'        => $orderby,
