@@ -35,7 +35,7 @@ async function buildSwiperCSS() {
 
   console.log('[CSS] Building Swiper...');
   const content = await readFile(sourceFile, 'utf8');
-  const result = await postcss([autoprefixer(), cssnano({ preset: 'default' })]).process(content, {
+  const result = await postcss([autoprefixer(), cssnano()]).process(content, {
     from: undefined,
   });
   await writeFile(targetFile, result.css);
@@ -50,7 +50,7 @@ async function buildWidgetCSS() {
   const postcssResult = await postcss([
     tailwindcss(),
     autoprefixer(),
-    cssnano({ preset: 'default' }),
+    cssnano(),
     cmq(),
   ]).process(widgetCSSSource, {
     from: 'public/css/widget.css',
