@@ -7,6 +7,7 @@ RA Widgets Bundle is a collection of six widgets built on the SiteOrigin Widgets
 - WordPress 4.7 or later.
 - PHP 7.4 or later.
 - [SiteOrigin Widgets Bundle](https://wordpress.org/plugins/so-widgets-bundle/) installed and active.
+- WordPress 6.5 or later enforces the `Requires Plugins` dependency declared in the plugin header.
 
 ## Build
 
@@ -33,4 +34,8 @@ npm run translate   # generate languages/ra-widgets-bundle.pot
 5. Button Widget
 6. Image Widget
 7. Image Carousel Widget (Swiper)
-8. Testimonial Widget (Swiper), with the `testimonial` post type registered by the plugin
+8. Testimonial Widget (Swiper), with the `rawb-testimonial` post type registered by the plugin
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).

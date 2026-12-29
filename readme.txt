@@ -5,7 +5,8 @@ Tags: siteorigin, siteorigin-widgets, widgets, page-builder, testimonials
 Requires at least: 4.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1
+Requires Plugins: so-widgets-bundle
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +44,22 @@ Upgrading from 2.0? Sites with entries in the old `testimonial` post type get an
 3. Activate RA Widgets Bundle through the **Plugins** screen.
 4. Add widgets through **Appearance > Widgets**, the block editor, or the SiteOrigin Page Builder.
 
+== Development ==
+
+The plugin source is available on [GitHub](https://github.com/webdevsuperfast/ra-widgets-bundle).
+
+Bundled frontend assets are built from the sources included in the plugin:
+
+* `public/js/sources/widget.js` is bundled and minified to `public/js/widget.min.js` with esbuild.
+* `public/css/widget.css` is generated with Tailwind CSS 4 and PostCSS from the widget templates.
+
+To rebuild the assets:
+
+```sh
+npm install
+npm run build
+```
+
 == Frequently Asked Questions ==
 
 = Do I need to install SiteOrigin Widgets Bundle for this to work? =
@@ -79,6 +96,13 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 
 == Changelog ==
 
+= 2.2 =
+* Declared the SiteOrigin Widgets Bundle dependency via `Requires Plugins`.
+* Limited the missing-dependency and testimonial migration notices to their relevant admin screens.
+* Cleaned up plugin options on uninstall, including multisite networks.
+* Removed unused legacy SCSS and image assets.
+* Updated development documentation and linting for PHP 7.4+ compatibility.
+
 = 2.1 =
 * Renamed the testimonial post type to `rawb-testimonial` to avoid collisions with other plugins.
 * Added an admin notice that copies legacy `testimonial` entries on request; originals stay untouched.
@@ -114,6 +138,9 @@ Yes. Every widget renders from a template in its `tpl/` directory, and SiteOrigi
 * First release.
 
 == Upgrade Notice ==
+
+= 2.2 =
+Requires WordPress 6.5+ to enforce the plugin dependency. Uninstall now removes plugin options.
 
 = 2.1 =
 Post type renamed to `rawb-testimonial`. Existing `testimonial` entries get an opt-in copy tool in the admin.

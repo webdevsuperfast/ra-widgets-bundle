@@ -57,6 +57,12 @@ function rawb_testimonial_can_copy_legacy() {
  * Show copy result or opt-in notice in the admin.
  */
 function rawb_testimonial_migration_notices() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	if ( ! $screen || ( 'plugins' !== $screen->id && RAWB_TESTIMONIAL_POST_TYPE !== $screen->post_type ) ) {
+		return;
+	}
+
 	$result = get_option( 'rawb_testimonials_copy_result' );
 
 	if ( is_array( $result ) ) {

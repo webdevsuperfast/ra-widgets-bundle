@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-WordPress plugin (v2.0, text domain `ra-widgets-bundle`) providing 6 widgets via the **SiteOrigin Widgets Bundle** API. Hard dependency: `SiteOrigin_Widget` base class lives in the SiteOrigin plugin, not this repo.
+WordPress plugin (v2.2, text domain `ra-widgets-bundle`) providing 6 widgets via the **SiteOrigin Widgets Bundle** API. Hard dependency: `SiteOrigin_Widget` base class lives in the SiteOrigin plugin, not this repo.
 
 Widgets: `rawb-button`, `rawb-cta`, `rawb-headline`, `rawb-image`, `rawb-image-carousel`, `rawb-testimonial`.
 
@@ -10,13 +10,13 @@ Widgets: `rawb-button`, `rawb-cta`, `rawb-headline`, `rawb-image`, `rawb-image-c
 
 Entrypoint `ra-widgets-bundle.php` → SiteOrigin scanner → per-widget render.
 
-- Discovery: `siteorigin_widgets_widget_folders` filter (file scope in `ra-widgets-bundle.php:81-84`, must stay there to beat SiteOrigin's `plugins_loaded` scan) appends `widgets/`; each subfolder auto-discovered via `Widget Name:` header. Convention: `widgets/<id>/<id>.php` — dir name must match filename.
+- Discovery: `siteorigin_widgets_widget_folders` filter (file scope in `ra-widgets-bundle.php`, must stay there to beat SiteOrigin's `plugins_loaded` scan) appends `widgets/`; each subfolder auto-discovered via `Widget Name:` header. Convention: `widgets/<id>/<id>.php` — dir name must match filename.
 - Per-widget lifecycle: `__construct($form)` → `initialize()` → `get_template_variables($instance, $args)` → `get_template_name()` (`tpl/<name>.php`) + `get_style_name()`.
 - Data flow: admin form schema (`$form` array) → stored `$instance` (`modify_instance()` migrates legacy keys on load) → `get_template_variables()` returns flat `$vars` (extracted as `$title`, `$class`, … in tpl; `$instance`/`$args` also available) → `tpl/default.php` builds `$classes`/`$attributes` arrays, prints escaped markup.
 - Assets: entrypoint only **registers** (`rawb_enqueue_scripts()` on `wp_enqueue_scripts`, early-returns on `is_admin()`): `rawb-css`, `rawb-swiper-css`, `rawb-widgets-js`. Each widget's `initialize()` **enqueues** only what it needs.
-- Carousel/testimonial pass Swiper config via `wp_localize_script('rawb-widgets-js', 'imagecarousel'.$id / 'testimonial'.$id, …)`, consumed by `public/js/sources/widget.js` (`slideshowInstance()` / `testimonialInstance()` on `DOMContentLoaded`). Testimonial runs its own `WP_Query(post_type=testimonial)` from `$numpost/$order/$orderby/$size` instead of iterating a repeater; always `wp_reset_postdata()`.
+- Carousel/testimonial pass Swiper config via `wp_localize_script('rawb-widgets-js', 'imagecarousel'.$id / 'testimonial'.$id, …)`, consumed by `public/js/sources/widget.js` (`slideshowInstance()` / `testimonialInstance()` on `DOMContentLoaded`). Testimonial runs its own `WP_Query(post_type=rawb-testimonial)` from `$numpost/$order/$orderby/$size` instead of iterating a repeater; always `wp_reset_postdata()`.
 - CTA is composite: embeds Button + Image via `'type' => 'widget'` fields, lazy-loads with `SiteOrigin_Widgets_Bundle::single()->include_widget()` in `initialize()`, strips sub-fields via `modify_child_widget_form()`.
-- CPT: `rawb_register_testimonial_cpt()` on `init` registers `testimonial` (supports `title,editor,thumbnail`, `show_in_rest:true`), guarded by `post_type_exists()`; `uninstall.php` is a stub.
+- CPT: `rawb_register_testimonial_cpt()` on `init` registers `rawb-testimonial` (supports `title,editor,thumbnail`, `show_in_rest:true`), guarded by `post_type_exists()`; `uninstall.php` deletes plugin options on uninstall (multisite-aware) and leaves testimonials untouched.
 
 ## Key Directories
 
@@ -24,7 +24,6 @@ Entrypoint `ra-widgets-bundle.php` → SiteOrigin scanner → per-widget render.
 - `lib/misc.php` — auto-required helper; `rawb_thumb_sizes()` builds `size`-field options from `full` + `get_intermediate_image_sizes()` + `$_wp_additional_image_sizes`. Used by image/carousel/testimonial.
 - `public/js/sources/widget.js` — sole JS entry (`import Swiper from 'swiper/bundle'`). Never hand-edit output `public/js/widget.min.js` (156 KB).
 - `public/css/` — `widget.css` (Tailwind v4 source **and** in-place build output), `swiper.css` (built from `node_modules/swiper/swiper-bundle.css`, 17.7 KB).
-- `public/scss/widget.scss` — dead legacy (bourbon/neat imports, no compiler wired). Do not edit expecting output.
 - `scripts/build.mjs` — entire build runner; `scripts/translate.mjs` — POT generator. No `tailwind.config`/`postcss.config` (Tailwind v4, inline config).
 - `languages/ra-widgets-bundle.pot` — generated translation template; JS strings (`X-Poedit-SearchPathExcluded-0: *.js`) excluded.
 
@@ -64,18 +63,18 @@ i18n: all PHP strings via `__()`/`esc_html__()` with domain `ra-widgets-bundle` 
 
 ## Important Files
 
-- `ra-widgets-bundle.php` — entrypoint: `RAWB_VERSION` (2.0, keep in sync with `readme.txt` Stable tag + header `Version`), `rawb_activate()` (deactivates + `wp_die()` if no `SiteOrigin_Widget`), `RAWB_Widgets_Bundle`, CPT registration, `rawb_bootstrap()` + `rawb_missing_dependency_notice()`.
+- `ra-widgets-bundle.php` — entrypoint: `RAWB_VERSION` (2.2, keep in sync with `readme.txt` Stable tag + header `Version`), `rawb_activate()` (deactivates + `wp_die()` if no `SiteOrigin_Widget`), `RAWB_Widgets_Bundle`, CPT registration, `rawb_bootstrap()` + `rawb_missing_dependency_notice()` (scoped to the Plugins screen).
 - `widgets/rawb-button/rawb-button.php` — richest pattern reference: repeater, `section` groups, `get_less_variables()`, `get_style_name()`, `modify_instance()`.
 - `widgets/rawb-cta/rawb-cta.php` — composite reference: `type => widget` nesting, `modify_child_widget_form()`, conditional `include_widget()`.
 - `widgets/rawb-image-carousel/tpl/default.php:52`, `widgets/rawb-testimonial/tpl/default.php:61` — `wp_localize_script()` Swiper pattern.
-- `phpcs.xml` — WordPress standard, `WordPress.Files.FileName` severity 0, excludes `vendor/*`.
+- `phpcs.xml` — WordPress standard plus PHPCompatibilityWP (PHP 7.4+), `WordPress.Files.FileName` severity 0, excludes `vendor/*`.
 - `package.json:26-31` — canonical script definitions; `composer.json` — PHPCS/WPCS dev-only, no scripts.
-- `readme.txt` — WordPress.org canonical readme (Requires 4.7, Requires PHP 7.4, Tested 7.1, changelog); `README.md` — short build/feature overview.
+- `readme.txt` — WordPress.org canonical readme (Requires 4.7, Requires PHP 7.4, Requires Plugins so-widgets-bundle, Tested 7.2, changelog); `README.md` — short build/feature overview.
 
 ## Runtime/Tooling Preferences
 
 - **Node + npm**: ESM `scripts/*.mjs`; no `engines`/`.nvmrc` pin (use current LTS); lockfile v3. Deps: `swiper@^14` runtime; dev: `esbuild@^0.28`, `tailwindcss@^4` + `@tailwindcss/postcss`, `postcss`, `autoprefixer`, `cssnano`, `css-mqpacker`, `wp-pot`, `chokidar` (dead import — watch uses `esbuild.context().watch()`).
-- **Composer (PHP dev-only)**: `squizlabs/php_codesniffer:^3.8`, `wp-coding-standards/wpcs:^3.1`; `vendor/` gitignored, must `composer install` first. No PHPStan, no autoloader, no namespaces.
+- **Composer (PHP dev-only)**: `squizlabs/php_codesniffer:^3.8`, `wp-coding-standards/wpcs:^3.1`, `phpcompatibility/phpcompatibility-wp:^2.1`; `vendor/` gitignored, must `composer install` first. `phpcs.xml` enforces PHP 7.4+ via `PHPCompatibilityWP`. No PHPStan, no autoloader, no namespaces.
 - Build in-place quirk: `buildWidgetCSS()` reads and writes `public/css/widget.css` (re-running minifies minified output); `buildSwiperCSS()` skips if `swiper.css` mtime < 5 min.
 
 ## Testing & QA
@@ -85,4 +84,4 @@ No PHP/JS test suites. CI lives in `.github/workflows/`: `deploy.yml` (PHPCS lin
 - PHP lint: `vendor/bin/phpcs` (whole repo may OOM on bundled `widget.min.js`; exclude `public/js/` or raise memory: `vendor/bin/phpcs --standard=phpcs.xml widgets lib ra-widgets-bundle.php`). CI gates errors only (`--warning-severity=0`) on explicit paths; `phpcs.xml` disables `Universal.Files.SeparateFunctionsFromOO` because the entrypoint mixes the bootstrap class with file-scope hooks.
 - Auto-fix: `vendor/bin/phpcbf` (same ruleset, not in composer scripts).
 - JS/CSS QA is `npm run build` succeeding.
-- Manual QA requires SiteOrigin Widgets Bundle active (widgets untestable without it) plus `testimonial` posts for the testimonial widget.
+- Manual QA requires SiteOrigin Widgets Bundle active (widgets untestable without it) plus `rawb-testimonial` posts for the testimonial widget.

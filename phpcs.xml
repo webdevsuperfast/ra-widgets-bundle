@@ -11,10 +11,14 @@
     </rule>
 
     <!-- The plugin entrypoint intentionally mixes the bootstrap class with file-scope
-         hooks (see ra-widgets-bundle.php:81) so the SiteOrigin scanner finds widgets early. -->
+         hooks (see ra-widgets-bundle.php) so the SiteOrigin scanner finds widgets early. -->
     <rule ref="Universal.Files.SeparateFunctionsFromOO">
         <severity>0</severity>
     </rule>
+
+    <!-- Plugin supports PHP 7.4 and later -->
+    <config name="testVersion" value="7.4-"/>
+    <rule ref="PHPCompatibilityWP"/>
 
     <!-- Ignore vendor directory -->
     <exclude-pattern>vendor/*</exclude-pattern>

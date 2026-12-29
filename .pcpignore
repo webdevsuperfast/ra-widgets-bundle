@@ -3,6 +3,8 @@
 .claude/
 .distignore
 .github/
+.omp/
+.wordpress-org/
 .gitignore
 .pcpignore
 .phpactor.json

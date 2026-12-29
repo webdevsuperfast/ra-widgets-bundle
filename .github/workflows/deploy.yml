@@ -101,6 +101,7 @@ jobs:
             --exclude=.wordpress-org/ \
             --exclude=.agents/ \
             --exclude=.claude/ \
+            --exclude=.omp/ \
             --exclude=.gitignore \
             --exclude=.distignore \
             --exclude=.pcpignore \

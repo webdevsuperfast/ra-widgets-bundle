@@ -10,9 +10,10 @@
  * Plugin Name: RA Widgets Bundle
  * Plugin URI: https://github.com/webdevsuperfast/ra-widgets-bundle
  * Description: A collection of widgets for WordPress built using the SiteOrigin Widgets API.
- * Version:    2.1
+ * Version:    2.2
  * Requires at least: 4.7
  * Requires PHP: 7.4
+ * Requires Plugins: so-widgets-bundle
  * Author:     Rotsen Mark Acob
  * Author URI: https://webdevsuperfast.github.io
  * License: GPL v2 or later
@@ -33,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'RAWB_VERSION', '2.1' );
+define( 'RAWB_VERSION', '2.2' );
 define( 'RAWB_TESTIMONIAL_POST_TYPE', 'rawb-testimonial' );
 
 require_once plugin_dir_path( __FILE__ ) . 'lib/misc.php';
@@ -155,6 +156,11 @@ add_action( 'plugins_loaded', 'rawb_bootstrap' );
  * Admin notice when SiteOrigin Widgets Bundle missing.
  */
 function rawb_missing_dependency_notice() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+	if ( ! $screen || 'plugins' !== $screen->id ) {
+		return;
+	}
 	?>
 	<div class="notice notice-warning is-dismissible">
 		<p><?php esc_html_e( 'RA Widgets Bundle requires the SiteOrigin Widgets Bundle plugin to be active.', 'ra-widgets-bundle' ); ?></p>

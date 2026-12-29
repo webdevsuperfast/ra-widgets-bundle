@@ -3,7 +3,7 @@
  * Widget Name: RA Button
  * Description: A simple button widget.
  * Author: Rotsen Mark Acob
- * Author URI: http://rotsenacob.com
+ * Author URI: https://rotsenacob.com
  *
  * @package RA_Widgets_Bundle
  */

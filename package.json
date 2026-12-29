@@ -1,6 +1,6 @@
 {
   "name": "ra-widgets-bundle",
-  "version": "2.1",
+  "version": "2.2",
   "description": "A collection of widgets for WordPress built using the SiteOrigin Widgets plugin API.",
   "repository": {
     "type": "git",
@@ -13,7 +13,7 @@
     "widgets"
   ],
   "author": "Rotsen Mark Acob",
-  "license": "GPL-2.0",
+  "license": "GPL-2.0-or-later",
   "devDependencies": {
     "autoprefixer": "^10.7.1",
     "chokidar": "^6.0.1",
