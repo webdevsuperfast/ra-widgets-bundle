@@ -44,22 +44,6 @@ Upgrading from 2.0? Sites with entries in the old `testimonial` post type get an
 3. Activate RA Widgets Bundle through the **Plugins** screen.
 4. Add widgets through **Appearance > Widgets**, the block editor, or the SiteOrigin Page Builder.
 
-== Development ==
-
-The plugin source is available on [GitHub](https://github.com/webdevsuperfast/ra-widgets-bundle).
-
-Bundled frontend assets are built from the sources included in the plugin:
-
-* `public/js/sources/widget.js` is bundled and minified to `public/js/widget.min.js` with esbuild.
-* `public/css/widget.css` is generated with Tailwind CSS 4 and PostCSS from the widget templates.
-
-To rebuild the assets:
-
-```sh
-npm install
-npm run build
-```
-
 == Frequently Asked Questions ==
 
 = Do I need to install SiteOrigin Widgets Bundle for this to work? =
